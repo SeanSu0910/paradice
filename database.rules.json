@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^[A-Z]{4}$/)",
+        "state": { ".write": "$room.matches(/^[A-Z]{4}$/)" },
+        "joins": { "$pid": { ".write": true, ".validate": "newData.isNumber()" } },
+        "line": { "$pid": { ".write": true, ".validate": "newData.hasChildren()", "$i": { ".validate": "newData.isNumber()" } } },
+        "votes": { "$q": { "$r": { "$pid": { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" } } } },
+        "says": { "$q": { "$k": { ".write": "!data.exists()", ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 160" } } },
+        "cloud": { "$k": { ".write": "!data.exists()", ".validate": "newData.isString() && newData.val().length <= 24" } }
+      }
+    }
+  }
+}

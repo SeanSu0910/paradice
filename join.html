@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f4f0">
+<title>Join · Paradice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{min-height:100%;padding:max(18px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;align-items:center;gap:10px;font:800 18px Outfit,sans-serif}
+.top i{width:20px;height:20px;border-radius:50%;border:3px solid var(--green);display:grid;place-items:center}
+.top i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--citrus)}
+.top small{margin-left:auto;font:700 13px Manrope,sans-serif;color:var(--soft)}
+h1{font-size:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:0 0 10px}
+.muted{color:var(--soft)}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:17px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.big{width:100%;height:56px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:17px}
+.big.alt{background:var(--green)}
+.big:disabled{opacity:.45}
+.row{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span{font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:800}
+.seg button.on.a{background:var(--green);color:#fff;border-color:transparent}
+.seg button.on.b{background:var(--red);color:#fff;border-color:transparent}
+.q{font:700 23px/1.2 Outfit,sans-serif;margin:0 0 18px}
+.poles{display:flex;justify-content:space-between;font-weight:800;font-size:15px;gap:12px}
+.poles span:first-child{color:var(--green)}.poles span:last-child{color:var(--citrus);text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--citrus)}
+.ok{color:var(--green);font-weight:800;font-size:15px;min-height:1.4em;margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--bg);font-weight:700}
+.wait{text-align:center;padding:40px 20px}
+.wait .orb{width:90px;height:90px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#ffe3cf 45%,#ffb98a);box-shadow:0 0 0 10px rgba(255,122,26,.12);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.status{font-size:13px;color:var(--soft);text-align:center}
+.status.bad{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><i></i>Paradice<small id="roomlbl"></small></div>
+  <div id="app"><div class="card"><p>Loading…</p></div></div>
+  <p class="status" id="status"></p>
+</div>
+<script type="module" src="js/join.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Build-a-Baby · Designer Babies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6f4f0' stroke='%230b8a66' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+body{overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;transition:opacity .8s}
+body.discuss #stage{opacity:.28}
+.top{position:fixed;z-index:5;inset:0 0 auto 0;display:flex;align-items:center;gap:18px;padding:20px max(3.5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;font:800 19px Outfit,sans-serif}
+.mark i{width:22px;height:22px;border-radius:50%;border:3px solid var(--green);display:grid;place-items:center}
+.mark i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--citrus)}
+.act{color:var(--soft);font-weight:700;font-size:15px}
+.acts{margin-left:auto;display:flex;gap:6px}
+.acts span{width:40px;height:5px;border-radius:3px;background:var(--line);transition:background .4s}
+.acts span.on{background:var(--green)}.acts span.now{background:var(--citrus)}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="top"><div class="mark"><i></i>Paradice</div><span class="act" id="act"></span><div class="acts" id="acts" aria-hidden="true"></div></header>
+
+<style>
+.words{position:fixed;z-index:4;left:max(5vw,24px);top:100px;bottom:110px;width:min(46vw,720px);display:flex;flex-direction:column;justify-content:center}
+.words > *{opacity:0;transform:translateY(22px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.words > *:nth-child(2){animation-delay:.08s}.words > *:nth-child(3){animation-delay:.16s}.words > *:nth-child(4){animation-delay:.24s}.words > *:nth-child(5){animation-delay:.32s}
+.words.out > *{animation:fall .3s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fall{to{opacity:0;transform:translateY(-14px)}}
+.words h1{font-size:clamp(56px,8vw,132px);font-weight:800;letter-spacing:-.03em}
+.words h2{font-size:clamp(36px,3.9vw,64px);margin-bottom:22px}
+.words .lead{font-size:clamp(20px,1.8vw,30px);line-height:1.35;margin:18px 0 0;max-width:30ch}
+.words .sub{font-size:clamp(17px,1.35vw,22px);color:var(--soft);margin:16px 0 0}
+.words ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.words li{font-size:clamp(18px,1.55vw,26px);line-height:1.38;padding-left:34px;position:relative}
+.words li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;border:3px solid var(--green)}
+.words li b{color:var(--green)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.cols div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;font-size:clamp(16px,1.3vw,21px)}
+.cols b{display:block;font:700 clamp(24px,2.2vw,36px) Outfit,sans-serif;color:var(--green);margin-bottom:6px}
+.cols div:last-child b{color:var(--citrus)}
+.quote{margin:26px 0 0;padding:4px 0 4px 22px;border-left:4px solid var(--citrus);font-size:clamp(18px,1.5vw,25px);line-height:1.4}
+.quote cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:8px}
+.cast{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cast span{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;background:var(--card)}
+@media(max-width:900px){.words{left:14px;right:14px;width:auto;top:auto;bottom:86px;max-height:58vh;overflow:auto;background:var(--card);border-radius:22px;padding:20px;justify-content:flex-start}.acts{display:none}}
+</style>
+<main class="words" id="words" aria-live="polite"></main>
+
+<style>
+.receipt{position:fixed;z-index:4;right:max(3.5vw,16px);bottom:96px;width:320px;background:var(--paper);border-radius:6px 6px 0 0;padding:18px 20px 22px;box-shadow:0 18px 50px -20px rgba(20,40,35,.45);font-size:14.5px;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s,width .6s;transform-origin:bottom right}
+.receipt[hidden]{display:block;opacity:0;transform:translateY(40px);pointer-events:none}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px}
+.receipt h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:8px}
+.receipt h3 small{font:600 12px Manrope,sans-serif;color:var(--faint)}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:5px 0;animation:print .5s ease both}
+.rl span:last-child{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.rl.x span:first-child{text-decoration:line-through;color:var(--faint)}
+.rl.x span:last-child{color:var(--red);font-size:12.5px;font-weight:800}
+@keyframes print{from{opacity:0;transform:translateY(-6px)}}
+.total{display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);margin-top:8px;padding-top:10px;font:800 20px Outfit,sans-serif}
+.rnote{font-size:11.5px;color:var(--faint);margin:10px 0 0}
+.receipt.big{width:min(360px,30vw);font-size:15.5px}
+.stamp{position:absolute;right:16px;top:44%;padding:6px 14px;border:4px solid var(--red);color:var(--red);font:800 22px Outfit,sans-serif;transform:rotate(-12deg);border-radius:8px;opacity:0;pointer-events:none;letter-spacing:.02em}
+.stamp.on{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) .5s forwards}
+@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.2)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@media(max-width:900px){.receipt{display:none!important}}
+</style>
+<aside class="receipt" id="receipt" hidden aria-label="Paradice receipt"><h3>Paradice order <small>#2026-0417</small></h3><div id="rlines"></div><div class="total"><span>Total</span><span id="rtotal">$0</span></div><p class="rnote">Paradice prices are invented for this presentation. Real embryo screening costs up to US$50,000 (NPR, 2026).</p><div class="stamp" id="stamp">BANNED IN CANADA</div></aside>
+
+<style>
+.hub{position:fixed;z-index:6;inset:84px max(3.5vw,16px) 96px;display:none;flex-direction:column;gap:20px}
+body.discuss .hub{display:flex}
+body.discuss .words,body.discuss .receipt{display:none!important}
+.hub h2{font-size:clamp(34px,3.6vw,60px)}
+.hub .lead{font-size:clamp(18px,1.5vw,24px);color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2vw,30px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;flex:1}
+.join ol{margin:24px 0 0;padding-left:1.2em;display:grid;gap:12px;font-size:clamp(19px,1.6vw,26px)}
+.qrbox{background:#fff;border-radius:24px;padding:22px;display:grid;justify-items:center;gap:12px;box-shadow:0 20px 60px -30px rgba(0,0,0,.35)}
+.qrbox svg{width:min(34vh,340px);height:auto}
+.code{font:800 clamp(40px,4.4vw,72px) Outfit,sans-serif;letter-spacing:.12em;color:var(--green)}
+.url{font-size:16px;color:var(--soft);word-break:break-all;text-align:center}
+.count{font:800 clamp(60px,7vw,120px) Outfit,sans-serif;line-height:1;color:var(--citrus)}
+.status{font-size:14px;color:var(--soft)}
+.status.bad{color:var(--red);font-weight:700}
+.rows{display:grid;gap:10px;flex:1;align-content:center}
+.lrow{display:grid;grid-template-columns:minmax(0,28ch) minmax(0,1fr) 5.5em;gap:16px;align-items:center;font-size:clamp(15px,1.3vw,21px);position:relative}
+.track{height:30px;border-radius:15px;background:rgba(212,61,42,.14);overflow:hidden;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:15px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.pct{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lrow.cut::after{content:"The class draws the line here";position:absolute;left:0;right:0;top:-8px;border-top:3px dashed var(--citrus);font:800 13px Manrope,sans-serif;color:var(--citrus);text-align:right;padding-top:2px;transform:translateY(-100%);height:0}
+.legend{display:flex;gap:18px;font-size:15px;color:var(--soft)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.qhead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.qnum{font-weight:800;color:var(--green)}
+.phases{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.phases button{height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font-weight:700;font-size:15px}
+.phases button.on{background:var(--ink);color:#fff;border-color:transparent}
+.dq{font-size:clamp(28px,2.7vw,46px)!important;max-width:32ch}
+.axis{position:relative;height:150px;margin:10px 8px 0}
+.axis .bar{position:absolute;left:0;right:0;top:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--green),#cfd6d3 50%,var(--citrus))}
+.axis .pole{position:absolute;top:96px;font:700 clamp(17px,1.5vw,24px) Outfit,sans-serif}
+.axis .pole.a{left:0;color:var(--green)}.axis .pole.b{right:0;color:var(--citrus);text-align:right}
+.dot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);transition:left .6s cubic-bezier(.2,.7,.2,1),top .6s,opacity .4s}
+.dot.old{background:transparent;border:2px solid var(--faint)}
+.avg{position:absolute;top:58px;width:4px;height:32px;margin-left:-2px;background:var(--citrus);border-radius:2px;transition:left .6s}
+.avg span{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:14px;color:var(--citrus)}
+.meta{display:flex;gap:22px;flex-wrap:wrap;font-size:clamp(15px,1.2vw,19px);color:var(--soft)}
+.meta b{color:var(--ink)}
+.push{font-size:clamp(17px,1.4vw,23px)}
+.push b{color:var(--citrus)}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;overflow:auto;flex:1;align-content:start}
+.voice{position:relative;background:#fff;border:1px solid var(--line);border-left:6px solid var(--faint);border-radius:14px;padding:12px 40px 12px 14px;font-size:clamp(15px,1.2vw,19px);cursor:pointer;animation:print .5s ease both}
+.voice.l{border-left-color:var(--green)}.voice.r{border-left-color:var(--citrus)}
+.voice.blur span{filter:blur(7px);user-select:none}
+.voice.blur::after{content:"Click to show";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--soft)}
+.voice button{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--faint);font-size:18px}
+.cloud{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px 22px;padding:10px}
+.cloud span{font-family:Outfit,sans-serif;font-weight:700;line-height:1.1;animation:print .5s ease both}
+.src{display:grid;gap:8px;font-size:16px;columns:2}
+.src a{color:var(--green)}
+@media(max-width:900px){.join{grid-template-columns:1fr}.lrow{grid-template-columns:1fr 4em}.lrow .track{grid-column:1/-1;order:3}}
+</style>
+<section class="hub" id="hub" aria-live="polite"></section>
+
+<style>
+.ctrl{position:fixed;z-index:7;right:max(3.5vw,12px);bottom:24px;display:flex;align-items:center;gap:8px}
+.ctrl button,.ctrl .n{height:48px;min-width:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;padding:0 14px;display:grid;place-items:center}
+.ctrl .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctrl button.on{background:var(--ink);color:#fff}
+.hint{position:fixed;z-index:3;left:max(5vw,24px);bottom:30px;font-size:14px;color:var(--faint)}
+.notes{position:fixed;z-index:8;right:max(3.5vw,12px);bottom:84px;width:min(460px,calc(100vw - 24px));max-height:46vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:0 24px 60px -24px rgba(0,0,0,.4);font-size:16px}
+.notes h3{font-size:17px;color:var(--green);margin-bottom:6px}
+.notes p{margin:0}
+.banner{position:fixed;z-index:9;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700}
+@media(max-width:900px){.hint{display:none}#bLow,#bFull{display:none}}
+</style>
+<nav class="ctrl" aria-label="Presentation controls">
+  <button id="bPrev" aria-label="Previous">←</button><span class="n" id="num">1 / 1</span><button id="bNext" aria-label="Next">→</button>
+  <button id="bNotes" aria-pressed="false" title="Presenter notes (N)">Notes</button>
+  <button id="bLow" aria-pressed="false" title="Smoother on slow computers (L)">Low power</button>
+  <button id="bFull" title="Fullscreen (F)">⛶</button>
+</nav>
+<aside class="notes" id="notes" hidden></aside>
+<p class="hint">→ or Space next · ← back · N notes · F fullscreen</p>
+
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/present.js"></script>
+</body>
+</html>

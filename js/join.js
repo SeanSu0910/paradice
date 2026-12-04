@@ -6,8 +6,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const pid = playerId();
 const app = $('#app');
 let code = (location.hash.slice(1) || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
-let stop = null, lastKey = '';
-const mine = (() => { const K = () => 'paradice.mine.' + code; return { get() { try { return JSON.parse(sessionStorage.getItem(K())) || {}; } catch (e) { return {}; } }, set(v) { try { sessionStorage.setItem(K(), JSON.stringify(v)); } catch (e) {} } }; })();
+let stop = null, lastKey = '', beat = null;
+const checkIn = () => { if (code.length === 4 && !document.hidden) relay.set(`rooms/${code}/joins/${pid}`, Date.now()).catch(() => status('Can\'t reach the room. Check your connection.', true)); };
+addEventListener('pagehide', () => { if (code.length === 4) relay.remove(`rooms/${code}/joins/${pid}`, true).catch(() => {}); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIn(); });
+const mine = (() => { const K = () => 'paradice.mine.' + code; return { get() { try { return JSON.parse(localStorage.getItem(K() + '.' + pid)) || {}; } catch (e) { return {}; } }, set(v) { try { localStorage.setItem(K() + '.' + pid, JSON.stringify(v)); } catch (e) {} } }; })();
 
 function status(t, bad) { const s = $('#status'); s.textContent = t || ''; s.classList.toggle('bad', !!bad); }
 
@@ -18,7 +21,8 @@ function askCode() {
 
 function start() {
   $('#roomlbl').textContent = 'Room ' + code;
-  relay.set(`rooms/${code}/joins/${pid}`, Date.now()).catch(() => status('Can\'t reach the room. Check your connection.', true));
+  checkIn();
+  clearInterval(beat); beat = setInterval(checkIn, 15000);
   if (stop) stop();
   stop = relay.listen(`rooms/${code}/state`, st => render(st || { mode: 'wait' }), s => {
     if (s === 'offline' || s === 'blocked') status('Can\'t reach the room on this network. Try mobile data.', true);

@@ -76,6 +76,13 @@ function ensureRoom() {
   if (!room) { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; room = Array.from({ length: 4 }, () => A[Math.floor(Math.random() * A.length)]).join(''); ss.set('room', room); }
   if (!stopListen) stopListen = relay.listen(`rooms/${room}`, d => { roomData = d || {}; update(); }, st => { relayStatus = st; update(); });
 }
+function newRoom() {
+  if (stopListen) { stopListen(); stopListen = null; }
+  room = null; roomData = {}; phase = {}; shown.clear(); hidden.clear();
+  ['room', 'phase', 'shown', 'hidden'].forEach(k => { try { sessionStorage.removeItem('paradice.' + k); } catch (e) {} });
+  ensureRoom(); hub(SLIDES[idx]); publish();
+}
+setInterval(() => { if (SLIDES[idx].mode === 'join') update(); }, 5000);
 function publish() {
   if (!room) return;
   const s = SLIDES[idx];
@@ -89,8 +96,9 @@ function hub(s) {
   const H = $('#hub');
   if (s.mode === 'join') {
     const qr = window.qrcode ? (() => { const q = window.qrcode(0, 'M'); q.addData(joinUrl()); q.make(); return q.createSvgTag({ cellSize: 6, margin: 1, scalable: true }); })() : '';
-    H.innerHTML = `<div class="join"><div><h2>${s.title}</h2><ol><li>Scan the code, or open the link</li><li>No sign-in, no names. Everything is anonymous</li><li>Keep the page open: the questions come to you</li></ol><p style="margin:34px 0 0;display:flex;align-items:baseline;gap:14px"><span class="count" id="jcount">0</span><span style="font-size:22px;font-weight:700">in the room</span></p><p class="status" id="status"></p></div>
+    H.innerHTML = `<div class="join"><div><h2>${s.title}</h2><ol><li>Scan the code, or open the link</li><li>No sign-in, no names. Everything is anonymous</li><li>Keep the page open: the questions come to you</li></ol><p style="margin:34px 0 0;display:flex;align-items:baseline;gap:14px"><span class="count" id="jcount">0</span><span style="font-size:22px;font-weight:700">in the room</span></p><p class="status" id="status"></p><p style="margin-top:18px"><button class="newroom" id="newRoom">Start a new room</button> <span class="status">Clears all votes and answers. Opening the site in a new tab also starts a new room.</span></p></div>
       <div class="qrbox">${qr}<div class="code">${esc(room)}</div><div class="url">${esc(joinUrl().replace(/^https?:\/\//, ''))}</div></div></div>`;
+    $('#newRoom').onclick = newRoom;
   } else if (s.mode === 'line') {
     H.innerHTML = `<div class="qhead"><h2>${s.title}</h2><p class="lead">${s.lead}</p></div><div class="panel rows" id="rows">${LINE.map((l, k) => `<div class="lrow" data-k="${k}"><span>${esc(l)}</span><div class="track"><i style="width:0"></i></div><span class="pct">–</span></div>`).join('')}</div><div class="legend"><span><b style="background:var(--green)"></b>Allow</span><span><b style="background:rgba(212,61,42,.25)"></b>Ban</span><span id="lcount"></span><span class="status" id="status"></span></div>`;
   } else if (s.mode === 'dq') {
@@ -123,7 +131,7 @@ function update() {
     st.textContent = msg; st.classList.toggle('bad', relayStatus === 'offline' || relayStatus === 'blocked');
   }
   const D = roomData || {};
-  if (s.mode === 'join') { const n = Object.keys(D.joins || {}).length; const c = $('#jcount'); if (c) c.textContent = n; }
+  if (s.mode === 'join') { const now = Date.now(); const n = Object.values(D.joins || {}).filter(v => typeof v === 'number' && now - v < 45000).length; const c = $('#jcount'); if (c) c.textContent = n; }
   if (s.mode === 'line') {
     const all = Object.values(D.line || {}); $('#lcount').textContent = `${all.length} answered`;
     let cut = -1;

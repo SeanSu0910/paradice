@@ -14,7 +14,7 @@ const ORDER = [
   ['sex',     { cam: 'baby3' }],
   ['looks',   { eyes: 1, hair: 1, cam: 'face' }],
   ['brain',   { brain: 1, cam: 'face2' }],
-  ['edit',    { brain: 0.3, edit: 1, cam: 'baby', bg: 0xf4efe9 }],
+  ['edit',    { brain: 0, edit: 1, cam: 'baby', bg: 0xf4efe9 }],
   ['ghosts',  { edit: 0, halo: 0, ghosts: 1, dim: 1, cam: 'ring', bg: 0xd9dcdc }],
   ['ghosts2', { ghosts: 1, dim: 0.7, cam: 'ring2', bg: 0xe1e3e1 }],
   ['price',   { ghosts: 0.35, dim: 0.3, cam: 'baby2', bg: 0xeeeae4 }],
@@ -60,6 +60,8 @@ export function createStage(canvas) {
   const cam = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
   const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 5, 4); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbfe8da, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xeadfd4, 0.55));
+  const fill = new THREE.DirectionalLight(0xfff3ea, 0.6); fill.position.set(0.5, -0.3, 5); scene.add(fill);
 
   // soft contact shadow + floor
   const sh = document.createElement('canvas'); sh.width = sh.height = 128;
@@ -120,34 +122,60 @@ export function createStage(canvas) {
     if (edited) snipRungs.push(rung);
   }
 
-  // ---- the baby
-  const skin = mat(0xf3e3d6, { roughness: 0.62, transparent: true });
+  // ---- the baby: a Craker child. Smooth, graceful, "perfect", every skin colour, glowing green eyes
+  const skin = new THREE.MeshPhysicalMaterial({ color: 0xefe6df, roughness: 0.42, sheen: 0.6, sheenColor: new THREE.Color(0xffe2c8), sheenRoughness: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.6, transparent: true });
   const baby = new THREE.Group(); baby.position.y = 0.38; scene.add(baby);
-  const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 18);
-  const part = (geo, x, y, z, rx = 0, ry = 0, rz = 0, m = skin) => { const p = new THREE.Mesh(geo, m); p.position.set(x, y, z); p.rotation.set(rx, ry, rz); baby.add(p); return p; };
-  part(cap(0.34, 0.36), 0, 0, 0, -0.35);
-  const head = part(S(0.4, 48, 36), 0, 0.6, 0.14);
-  part(S(0.075), 0.39, 0.58, 0.1); part(S(0.075), -0.39, 0.58, 0.1);
-  for (const s of [1, -1]) {
-    part(cap(0.095, 0.3), s * 0.29, 0.1, 0.2, -1.05, 0, s * 0.55);
-    part(S(0.1), s * 0.14, 0.3, 0.42);
-    part(cap(0.13, 0.28), s * 0.18, -0.3, 0.22, -1.35);
-    part(cap(0.11, 0.25), s * 0.17, -0.46, 0.44, 0.15);
-    part(S(0.11), s * 0.14, -0.6, 0.56, 0, 0, 0);
+  const UP = new THREE.Vector3(0, 1, 0);
+  const add = (mesh, x, y, z) => { mesh.position.set(x, y, z); baby.add(mesh); return mesh; };
+  const limb = (a, b, r, m = skin) => {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), len = d.length();
+    const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, len - r), 8, 20), m);
+    mesh.position.copy(A).add(B).multiplyScalar(0.5); mesh.quaternion.setFromUnitVectors(UP, d.normalize()); baby.add(mesh); return mesh;
+  };
+  // torso + neck
+  limb([0, -0.36, 0.02], [0, 0.3, -0.02], 0.25);
+  limb([0, 0.3, -0.02], [0, 0.52, 0.02], 0.085);
+  // head: slightly long, a soft jaw, small nose, gentle smile, little ears
+  const head = add(new THREE.Mesh(S(0.31, 56, 40), skin), 0, 0.8, 0.04); head.scale.set(0.95, 1.1, 1);
+  add(new THREE.Mesh(S(0.032, 16, 12), skin), 0, 0.74, 0.335).scale.set(0.9, 1, 1.5);
+  const lipM = mat(0xb5716a, { roughness: 0.5 });
+  const smile = add(new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.009, 8, 24, Math.PI * 0.75), lipM), 0, 0.665, 0.29);
+  smile.rotation.set(-0.25, 0, Math.PI + Math.PI * 0.125);
+  for (const sx of [1, -1]) add(new THREE.Mesh(S(0.055, 16, 12), skin), sx * 0.29, 0.78, 0.0).scale.set(0.5, 1, 0.8);
+  // arms hug the knees; legs drawn up: a calm, floating, almost seated pose
+  for (const sx of [1, -1]) {
+    limb([sx * 0.27, 0.22, 0], [sx * 0.31, -0.06, 0.26], 0.068);
+    limb([sx * 0.31, -0.06, 0.26], [sx * 0.12, 0.02, 0.5], 0.058);
+    add(new THREE.Mesh(S(0.062, 20, 16), skin), sx * 0.1, 0.03, 0.54).scale.set(1, 0.8, 1.15);
+    limb([sx * 0.13, -0.36, 0.04], [sx * 0.15, -0.16, 0.5], 0.1);
+    limb([sx * 0.15, -0.16, 0.5], [sx * 0.12, -0.58, 0.56], 0.08);
+    add(new THREE.Mesh(S(0.075, 20, 16), skin), sx * 0.12, -0.64, 0.64).scale.set(0.85, 0.6, 1.5);
   }
+  // closed eyes (lids), then almond eyes with luminous green irises
   const dark = mat(0x3a2a24, { roughness: 0.4 });
-  const lids = [1, -1].map(s => part(cap(0.012, 0.085), s * 0.15, 0.64, 0.5, 0, 0, Math.PI / 2, dark));
-  const irisM = mat(0x1fae7f, { roughness: 0.2, emissive: 0x2fd39d, emissiveIntensity: 0 });
-  const eyes = [1, -1].map(s => {
-    const g = new THREE.Group(); g.position.set(s * 0.15, 0.65, 0.46); baby.add(g);
-    const w = new THREE.Mesh(S(0.08), mat(0xffffff, { roughness: 0.15 })); const i = new THREE.Mesh(S(0.05), irisM); i.position.z = 0.045;
-    const p = new THREE.Mesh(S(0.022), mat(0x111111)); p.position.z = 0.085; g.add(w, i, p); return g;
+  const lids = [1, -1].map(sx => { const l = add(new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.007, 6, 20, Math.PI * 0.8), dark), sx * 0.115, 0.82, 0.3); l.rotation.set(-0.2, sx * 0.25, Math.PI + Math.PI * 0.1); return l; });
+  const irisM = mat(0x1fbf86, { roughness: 0.15, emissive: 0x2fd39d, emissiveIntensity: 0.15 });
+  const eyes = [1, -1].map(sx => {
+    const g = new THREE.Group(); g.position.set(sx * 0.115, 0.825, 0.27); g.rotation.y = sx * 0.28; baby.add(g);
+    const w = new THREE.Mesh(S(0.07, 24, 18), mat(0xfbfbf8, { roughness: 0.1 })); w.scale.set(1.35, 0.78, 0.7);
+    const i = new THREE.Mesh(S(0.044, 24, 18), irisM); i.position.z = 0.032;
+    const p = new THREE.Mesh(S(0.016, 12, 10), mat(0x0b1210, { roughness: 0.05 })); p.position.z = 0.07;
+    const hl = new THREE.Mesh(S(0.007, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); hl.position.set(0.016, 0.016, 0.078);
+    g.add(w, i, p, hl); return g;
   });
+  // hair: one smooth, glossy cap
   const hair = new THREE.Group(); baby.add(hair);
-  const hairM = mat(0x6b4630, { roughness: 0.8 });
-  [[0, 0.98, 0.1, 0.13], [0.15, 0.95, 0.05, 0.11], [-0.15, 0.95, 0.06, 0.11], [0.05, 0.94, 0.27, 0.1], [-0.08, 0.93, -0.1, 0.12], [0.2, 0.86, 0.22, 0.08]].forEach(([x, y, z, r]) => { const h = new THREE.Mesh(S(r, 16, 12), hairM); h.position.set(x, y, z); hair.add(h); });
-  const brain = new THREE.Mesh(S(0.27, 32, 24), new THREE.MeshStandardMaterial({ color: 0xff9ec7, emissive: 0xff5fa8, emissiveIntensity: 0.9, transparent: true, opacity: 0 }));
-  brain.position.set(0, 0.66, 0.1); baby.add(brain);
+  const hairM = mat(0x2b1d16, { roughness: 0.35, metalness: 0.05 });
+  const capM = new THREE.Mesh(new THREE.SphereGeometry(0.325, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), hairM);
+  capM.position.set(0, 0.82, 0.0); capM.scale.set(0.97, 1.12, 1.04); capM.rotation.x = -0.32; hair.add(capM);
+  const brain = new THREE.Mesh(S(0.23, 32, 24), new THREE.MeshStandardMaterial({ color: 0xff9ec7, emissive: 0xff5fa8, emissiveIntensity: 0.9, transparent: true, opacity: 0 }));
+  brain.position.set(0, 0.84, 0.03); baby.add(brain);
+  // purring: soft rings that ripple outward
+  const purr = new THREE.Group(); purr.position.y = 0.45; scene.add(purr);
+  const purrM = [0, 1, 2].map(() => new THREE.MeshBasicMaterial({ color: 0x9fe8c8, transparent: true, opacity: 0, depthWrite: false }));
+  purrM.forEach(m => { const t = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 6, 120), m); t.rotation.x = Math.PI / 2; purr.add(t); });
+  const SKIN0 = new THREE.Color(0xefe6df), SKIN1 = new THREE.Color(0xc9906a), skinTmp = new THREE.Color(), palTmp = new THREE.Color();
+  const PALETTE = [0xf3d6be, 0xdca27c, 0xb3744c, 0x83502f, 0x5e3720].map(h => new THREE.Color(h));
 
   // halo (health), edit rings, citrus specks
   const halo = new THREE.Group(); halo.position.y = 0.38; scene.add(halo);
@@ -230,7 +258,13 @@ export function createStage(canvas) {
     skin.opacity = Math.min(1, cur.baby * 1.3) * (1 - cur.brain * 0.5);
     lids.forEach(l => { vis(l, cur.baby * (1 - cur.eyes)); l.scale.setScalar(Math.max(0.001, 1 - cur.eyes)); });
     eyes.forEach(g => { vis(g, cur.eyes); g.scale.setScalar(Math.max(0.001, cur.eyes)); });
-    irisM.emissiveIntensity = cur.craker * (0.8 + 0.4 * Math.sin(t * 2));
+    irisM.emissiveIntensity = 0.15 + cur.craker * (0.9 + 0.4 * Math.sin(t * 2));
+    // skin: unfinished clay, then a chosen tone, then (Crakers) every skin colour, slowly shifting
+    skinTmp.copy(SKIN0).lerp(SKIN1, Math.min(1, cur.eyes));
+    if (cur.craker > 0.01) { const f = (t * 0.12) % PALETTE.length, k = Math.floor(f); palTmp.copy(PALETTE[k]).lerp(PALETTE[(k + 1) % PALETTE.length], f - k); skinTmp.lerp(palTmp, Math.min(1, cur.craker) * 0.9); }
+    skin.color.copy(skinTmp);
+    purr.visible = cur.craker > 0.02; purr.position.y = baby.position.y + 0.1;
+    purr.children.forEach((r, i) => { const ph = ((t * 0.45) + i / 3) % 1; r.scale.setScalar(0.6 + ph * 1.6); r.material.opacity = cur.craker * 0.55 * (1 - ph); });
     vis(hair, cur.hair); hair.scale.setScalar(Math.max(0.001, cur.hair));
     brain.material.opacity = cur.brain * (0.55 + 0.25 * Math.sin(t * 2.4)); vis(brain, cur.brain);
     shadow.material.opacity = Math.max(cur.baby, cur.cells, cur.egg * 0.6, cur.pod) * 0.9;

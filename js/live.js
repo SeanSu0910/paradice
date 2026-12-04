@@ -32,7 +32,7 @@ function firebaseRelay(base) {
     },
     async set(path, val) { const r = await fetch(url(path), { method: 'PUT', body: JSON.stringify(val) }); if (!r.ok) throw new Error('write ' + r.status); },
     async push(path, val) { const r = await fetch(url(path), { method: 'POST', body: JSON.stringify(val) }); if (!r.ok) throw new Error('write ' + r.status); },
-    async remove(path) { await fetch(url(path), { method: 'DELETE' }); }
+    async remove(path, keepalive) { await fetch(url(path), { method: 'DELETE', keepalive: !!keepalive }); }
   };
 }
 
@@ -57,7 +57,8 @@ export const relay = FIREBASE_URL ? firebaseRelay(FIREBASE_URL) : localRelay();
 export const isLive = !!FIREBASE_URL;
 
 export function playerId() {
-  try { let id = sessionStorage.getItem('paradice.pid'); if (!id) { id = 'p' + newKey(); sessionStorage.setItem('paradice.pid', id); } return id; }
+  const q = new URLSearchParams(location.search).get('pid'); if (q) return 'p' + q.replace(/[^a-z0-9]/gi, '').slice(0, 20);
+  try { let id = localStorage.getItem('paradice.pid'); if (!id) { id = 'p' + newKey(); localStorage.setItem('paradice.pid', id); } return id; }
   catch (e) { return 'p' + newKey(); }
 }
 

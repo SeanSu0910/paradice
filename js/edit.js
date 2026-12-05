@@ -260,6 +260,8 @@ async function publish() {
       if (c !== 'mine') return;
     }
     out.updated = new Date().toISOString();
+    try { out.site = Math.max(out.site | 0, JSON.parse(remote || pubText).site | 0); } catch (e) {}
+    if (!out.site) delete out.site;
     const body = JSON.stringify(out, null, 2) + '\n';
     r = await fetch(API, { method: 'PUT', headers: { ...headers(tok), 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `Edit slides (${out.slides.length} slides)`, content: b64(body), branch: BRANCH, ...(sha ? { sha } : {}) }) });
     if (r.status === 401) throw Object.assign(new Error('GitHub didn\'t accept the token. Paste a new one.'), { tok: true });

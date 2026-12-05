@@ -29,7 +29,13 @@ function start() {
   });
 }
 
+const SITE = 2;
+let healed = false;
 function render(st) {
+  if ((st.site | 0) > SITE && !healed) {   // this phone has old copies of the page: refresh them once
+    healed = true;
+    try { if (sessionStorage.getItem('paradice.healed') !== String(st.site)) { sessionStorage.setItem('paradice.healed', String(st.site)); Promise.all(['join.html', 'js/join.js', 'js/live.js', 'js/config.js', 'css/site.css'].map(f => fetch(f, { cache: 'reload' }).catch(() => {}))).then(() => location.reload()); return; } } catch (e) {}
+  }
   const key = [st.mode, st.i, st.phase, st.q, (st.opts || []).join('~')].join('|');
   if (key === lastKey) return; lastKey = key;
   app.onclick = null;
@@ -51,7 +57,7 @@ function render(st) {
       app.innerHTML = `<div class="card wait"><div class="orb"></div><p class="q">Look up at the screen</p><p class="muted">${my.r1 == null ? '' : `You started at ${my.r1}/100${my.r2 == null ? '' : ` and ended at ${my.r2}/100`}.`}</p></div>`;
       return;
     }
-    const head = st.phase === 'revote' ? 'Changed your mind? Vote again.' : st.phase === 'talk' ? 'Talk it out. You can still change your vote.' : `Question ${st.i + 1}${st.n ? ` of ${st.n}` : ''}`;
+    const head = st.phase === 'revote' ? 'Changed your mind? Vote again.' : st.phase === 'talk' ? 'Talk it out. You can still change your vote.' : `Question ${(st.d ?? st.i) + 1}${st.n ? ` of ${st.n}` : ''}`;
     app.innerHTML = `<div class="card"><p class="muted" style="font-weight:700">${head}</p><p class="q">${esc(st.q)}</p>
       <div class="poles"><span>${esc(st.a)}</span><span>${esc(st.b)}</span></div><input type="range" id="rng" min="0" max="100" value="${prev}" aria-label="Your answer from ${esc(st.a)} to ${esc(st.b)}">
       <button class="big alt" id="lock">${my[r] != null ? 'Update my vote' : 'Lock in my vote'}</button><p class="ok" id="ok">${my[r] != null ? 'Vote saved ✓' : ''}</p></div>`;
@@ -61,7 +67,7 @@ function render(st) {
     };
   } else if (st.mode === 'pick') {
     const K = 'p' + st.i, cur = M[K], opts = st.opts || [];
-    app.innerHTML = `<div class="card"><p class="q">${esc(st.q)}</p><p class="muted">Pick one. Tap another to change.</p><div class="opts">${opts.map((o, k) => `<button class="opt${cur === k ? ' on' : ''}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="ok" id="ok">${cur != null ? 'Saved ✓' : ''}</p></div>`;
+    app.innerHTML = `<div class="card">${st.d != null ? `<p class="muted" style="font-weight:700">Question ${st.d + 1}${st.n ? ` of ${st.n}` : ''}</p>` : ''}<p class="q">${esc(st.q)}</p><p class="muted">Pick one. Tap another to change.</p><div class="opts">${opts.map((o, k) => `<button class="opt${cur === k ? ' on' : ''}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="ok" id="ok">${cur != null ? 'Saved ✓' : ''}</p></div>`;
     app.onclick = e => {
       const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k;
       app.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b));

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T18:39:59.770Z",
+  "updated": "2026-12-05T19:00:05.768Z",
   "slides": [
     {
       "type": "title",
@@ -289,61 +289,65 @@
       "type": "question",
       "act": "Discussion",
       "stage": "pod",
-      "title": "Should parents be allowed to choose traits that have nothing to do with health, like eye colour or height?",
+      "title": "If the screenings were free and accurate, would you use them?",
       "a": "Never",
-      "b": "Their choice",
-      "push": "Parents already pay for tutors, braces and private schools. Why are genes different?",
-      "notes": "Their choice: freedom; parents already give kids every edge. Never: it turns kids into products; the line keeps moving (disease → eyes → IQ)."
+      "b": "Definitely",
+      "push": "If you would refuse, why? What would you be protecting?",
+      "notes": "Use it: it prevents real suffering, and if it is free, cost and fairness stop being the problem. Why gamble when you don't have to? Refuse: even \"accurate\" scores are odds, not promises (best of 5 embryos gains only about 2.5 IQ points); the embryos not picked are thrown away; parents can fall into the \"illusion of control\" and blame the child (Tabery, NPR 2026)."
     },
     {
       "type": "question",
       "act": "Discussion",
       "stage": "ghosts2",
-      "title": "Is picking embryos just eugenics with better marketing?",
-      "a": "Totally different",
-      "b": "Same thing",
-      "push": "If millions of parents freely make the same choice, is the result any different from a government forcing it?",
-      "notes": "Same: choosing for means choosing against; Alberta's board also said it was making people better. Different: nobody is forced; it is a family's private choice."
+      "title": "Should parents be allowed to choose their babies' genes at all, especially for someone who can't consent?",
+      "a": "Never",
+      "b": "Yes, it's the parents' call",
+      "push": "If so, where should the line be drawn? Look back at the class's line from the last slide.",
+      "notes": "Yes: parents already make huge choices for kids who can't consent (school, religion, vaccines, surgery); stopping a deadly disease is an obvious good. No: genes are permanent, and an edit passes to every descendant; the child never agreed; the line keeps moving (disease, then eye colour, then IQ). Bring up the \"Where is your line?\" result."
     },
     {
-      "type": "question",
+      "type": "pick",
       "act": "Discussion",
-      "stage": "price",
-      "title": "If designer babies become normal, will society become more equal or less equal?",
-      "a": "Less equal",
-      "b": "More equal",
-      "push": "Should OHIP pay for embryo screening so everyone gets it?",
-      "notes": "Less: US$50,000 plus IVF; a biological compound/pleebland gap. More: genetic luck is the most unfair lottery there is; public funding could even it out."
+      "stage": "craker",
+      "title": "Crake thought he was making \"better\" humans. What does \"better\" even mean, and who should get to decide?",
+      "options": [
+        "Parents",
+        "Doctors and scientists",
+        "The government and the law",
+        "The companies selling it",
+        "Nobody: there is no \"better\""
+      ],
+      "notes": "Ask what \"better\" means first, out loud. Crake's \"better\": no jealousy, no hierarchy, no art, no religion, and he alone decided. Ask one person who picked Parents and one who picked Nobody to explain. Link: Alberta's Eugenics Board also decided who was \"fit\" (1928 to 1972)."
     },
     {
       "type": "question",
       "act": "Discussion",
       "stage": "tarkan",
-      "title": "Does a world with fewer disabilities lose something, or only gain?",
-      "a": "Only gains",
-      "b": "Loses something real",
-      "push": "Is curing someone who exists different from preventing someone from being born?",
-      "notes": "Gains: suffering is real; Grue would take a cure. Loses: Tarkan shaped Leila's whole life; Grue: better societies, not better people; Denmark 95%."
+      "title": "How would you feel growing up knowing your parents picked your traits?",
+      "a": "Less like myself",
+      "b": "It wouldn't change anything",
+      "push": "How might it change the way you see yourself?",
+      "notes": "Less like myself: Sartre, existence comes before essence, but a designed child gets an essence first; \"we paid for you to be smart\" (Tabery). No change: you still have to live your own life; Leila was named \"perfect\" (Afife Kamile) and still became her own person. Some might feel grateful, not controlled."
     },
     {
       "type": "question",
       "act": "Discussion",
-      "stage": "craker",
-      "title": "Is Crake's Paradice just today's embryo screening taken to its logical end?",
-      "a": "Totally different",
-      "b": "Same road, further along",
-      "push": "Where on today's menu would Crake say: \"you're already doing what I did\"?",
-      "notes": "Same road: both decide which traits are flaws; Paradice was a showroom for parents. Different: Crake edits a whole species and deletes emotions; parents pick one child from their own embryos."
+      "stage": "looks",
+      "title": "Should parents be allowed to choose traits that have nothing to do with health, like eye colour, height or IQ?",
+      "a": "Never",
+      "b": "Their choice",
+      "push": "If so, would you still feel like you're your own person?",
+      "notes": "Their choice: freedom; parents already pay for tutors, braces and private school. Never: it turns kids into products, and the line keeps moving (disease, then eyes, then IQ). Nucleus already sells eye colour; Herasight ranks embryos by IQ."
     },
     {
       "type": "question",
       "act": "Discussion",
-      "stage": "pod",
-      "title": "If your traits had been picked before you were born, would you still be free to become who you want?",
-      "a": "Not free",
-      "b": "Still free",
-      "push": "Would you want to know which of your traits were picked?",
-      "notes": "Not free: Sartre, essence chosen first; \"we paid for you to be smart\". Still free: predictions are weak, genes are not destiny; Leila became herself despite a \"perfect\" name."
+      "stage": "price",
+      "title": "Is it a problem for companies to make money from designer babies?",
+      "a": "Not a problem",
+      "b": "A big problem",
+      "push": "Why might it be a problem? Who makes money, and who gets left out?",
+      "notes": "Problem: profit pushes more traits onto the menu (Nucleus's \"best babies\" subway ads); only the rich can pay (up to US$50,000 plus IVF); in the novel, the compounds sell NooSkins and Crake's Paradice. Not a problem: companies pay for the research; IVF is also a business, and Ontario now funds it."
     },
     {
       "type": "pick",
@@ -427,5 +431,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "site": 2
 }

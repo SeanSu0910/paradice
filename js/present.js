@@ -8,24 +8,33 @@ const ls = { get(k, d) { try { const v = localStorage.getItem('paradice.' + k); 
 const money = n => '$' + Number(n).toLocaleString('en-CA');
 const PHASES = [['vote', 'Vote'], ['talk', 'Talk'], ['revote', 'Re-vote'], ['result', 'Result']];
 const BINS = 10;
+const SITE = 2;   // bump when the site's code changes; content.json carries the same number
 
 /* ---------- content ---------- */
 let SLIDES = [], ACTS = [];
-const qnum = [], pnum = [];          // slide index -> question number / pick number
+const qnum = [], pnum = [], dnum = []; // slide index -> slider question no. / pick no. / number shown on screen
 function useContent(c) {
   SLIDES = (c.slides || []).filter(s => s && typeof s === 'object');
   if (!SLIDES.length) SLIDES = [{ type: 'title', act: '', stage: 'void', title: 'No slides yet', lead: 'Add one in the editor.' }];
-  let q = 0, p = 0; qnum.length = pnum.length = 0;
-  SLIDES.forEach((s, k) => { qnum[k] = s.type === 'question' ? q++ : -1; pnum[k] = s.type === 'pick' ? p++ : -1; });
+  let q = 0, p = 0, d = 0; qnum.length = pnum.length = dnum.length = 0;
+  SLIDES.forEach((s, k) => { qnum[k] = s.type === 'question' ? q++ : -1; pnum[k] = s.type === 'pick' ? p++ : -1; dnum[k] = s.type === 'question' || s.type === 'pick' ? d++ : -1; });
   ACTS = [...new Set(SLIDES.map(s => s.act || ''))];
   $('#acts').innerHTML = ACTS.map(() => '<span></span>').join('');
 }
-try { useContent(await loadContent()); }
+// If this browser is holding old copies of the site's files, fetch fresh ones and reload once.
+async function refreshSite(v) {
+  try { if (sessionStorage.getItem('paradice.healed') === String(v)) return false; sessionStorage.setItem('paradice.healed', String(v)); } catch (e) { return false; }
+  const files = ['index.html', 'join.html', 'edit.html', 'css/site.css', 'js/present.js', 'js/content.js', 'js/baby.js', 'js/live.js', 'js/join.js', 'js/edit.js', 'js/config.js'];
+  await Promise.all(files.map(f => fetch(new URL('../' + f, import.meta.url), { cache: 'reload' }).catch(() => {})));
+  location.reload(); return true;
+}
+let content;
+try { content = await loadContent(); if (!isDraft && (content.site | 0) > SITE && await refreshSite(content.site)) await new Promise(() => {}); useContent(content); }
 catch (e) {
   document.body.innerHTML = `<div style="padding:60px;font:18px/1.5 Manrope,sans-serif;max-width:640px"><h1 style="font-family:Outfit,sans-serif">The slides didn't load</h1><p>Check the internet connection and refresh. If you just published from the editor, a mistake in content.json can cause this: open the editor and publish again.</p><p style="color:#8a9692">${esc(e.message)}</p></div>`;
   throw e;
 }
-const QCOUNT = () => SLIDES.filter(s => s.type === 'question').length;
+const QCOUNT = () => SLIDES.filter(s => s.type === 'question' || s.type === 'pick').length;
 
 const stage = createStage($('#stage'));
 let idx = 0, notesOn = false, low = ls.get('low', false);
@@ -65,6 +74,7 @@ function words(s) {
 }
 let swap;
 function go(i, instant) {
+  if (pending && !LIVE_TYPES.has((pending.slides[Math.max(0, Math.min(pending.slides.length - 1, i | 0))] || {}).type)) { useContent(pending); content = pending; pending = null; stamp(); }
   i = Math.max(0, Math.min(SLIDES.length - 1, i | 0));
   const s = SLIDES[i], changed = i !== idx; idx = i;
   stage.go(s.stage || 'void');
@@ -104,14 +114,14 @@ function stateFor(i) {
   const s = SLIDES[i];
   if (s.type === 'join') return { mode: 'join' };
   if (s.type === 'line') return { mode: 'line', title: s.title || 'Where is your line?', opts: (s.options || []).filter(Boolean) };
-  if (s.type === 'question') { const n = qnum[i]; return { mode: 'dq', i: n, n: QCOUNT(), q: s.title || '', a: s.a || '', b: s.b || '', phase: PHASES[phase[n] | 0][0] }; }
-  if (s.type === 'pick') return { mode: 'pick', i: pnum[i], q: s.title || '', opts: (s.options || []).filter(Boolean) };
+  if (s.type === 'question') { const n = qnum[i]; return { mode: 'dq', i: n, d: dnum[i], n: QCOUNT(), q: s.title || '', a: s.a || '', b: s.b || '', phase: PHASES[phase[n] | 0][0] }; }
+  if (s.type === 'pick') return { mode: 'pick', i: pnum[i], d: dnum[i], n: QCOUNT(), q: s.title || '', opts: (s.options || []).filter(Boolean) };
   if (s.type === 'sources') return { mode: 'end' };
   return { mode: 'wait' };
 }
 function publish() {
   if (!room) return;
-  relay.set(`rooms/${room}/state`, { ...stateFor(idx), t: Date.now() }).catch(() => { relayStatus = 'offline'; update(); });
+  relay.set(`rooms/${room}/state`, { ...stateFor(idx), site: SITE, t: Date.now() }).catch(() => { relayStatus = 'offline'; update(); });
 }
 const joinUrl = () => new URL('join.html', location.href).href.split(/[?#]/)[0] + '#' + room;
 
@@ -129,7 +139,7 @@ function hub(s) {
     H.innerHTML = `<div class="qhead"><h2>${fmt(s.title)}</h2>${s.lead ? `<p class="lead">${fmt(s.lead)}</p>` : ''}</div><div class="panel rows" id="rows">${opts.map((l, k) => `<div class="lrow" data-k="${k}"><span>${esc(l)}</span><div class="track"><i style="width:0"></i></div><span class="pct">–</span></div>`).join('')}</div><div class="legend"><span><b style="background:var(--green)"></b>Allow</span><span><b style="background:rgba(212,61,42,.25)"></b>Ban</span><span id="lcount"></span><span class="status" id="status"></span></div>`;
   } else if (s.type === 'question') {
     const n = qnum[idx];
-    H.innerHTML = `<div class="qhead"><span class="qnum">Question ${n + 1} of ${QCOUNT()}</span><div class="phases" id="phases">${PHASES.map(([k, l], j) => `<button data-p="${j}">${l}</button>`).join('')}</div></div>
+    H.innerHTML = `<div class="qhead"><span class="qnum">Question ${dnum[idx] + 1} of ${QCOUNT()}</span><div class="phases" id="phases">${PHASES.map(([k, l], j) => `<button data-p="${j}">${l}</button>`).join('')}</div></div>
       <h2 class="dq">${fmt(s.title)}</h2>
       <div class="panel axwrap"><div class="axis" id="axis"><div class="hist" id="hist">${Array.from({ length: BINS }, (_, k) => `<div class="bin"><i class="g"></i><i class="f" style="background:${binColor(k)}"></i><em></em></div>`).join('')}</div>
         <div class="avg old" id="avg0" hidden><span>Before</span></div><div class="avg" id="avg" hidden><span>Class average</span></div>
@@ -138,7 +148,7 @@ function hub(s) {
     $('#phases').onclick = e => { const b = e.target.closest('[data-p]'); if (b) setPhase(+b.dataset.p); };
   } else if (s.type === 'pick') {
     const opts = (s.options || []).filter(Boolean);
-    H.innerHTML = `<div class="qhead"><h2>${fmt(s.title)}</h2></div><div class="panel rows picks" id="picks">${opts.map((o, k) => `<div class="prow" data-k="${k}"><span>${esc(o)}</span><div class="track"><i style="width:0"></i></div><span class="pct">–</span></div>`).join('')}</div><div class="legend"><span id="pcount"></span><span class="status" id="status"></span></div>`;
+    H.innerHTML = `<div class="qhead"><span class="qnum">Question ${dnum[idx] + 1} of ${QCOUNT()}</span></div><h2 class="dq">${fmt(s.title)}</h2><div class="panel rows picks" id="picks">${opts.map((o, k) => `<div class="prow" data-k="${k}"><span>${esc(o)}</span><div class="track"><i style="width:0"></i></div><span class="pct">–</span></div>`).join('')}</div><div class="legend"><span id="pcount"></span><span class="status" id="status"></span></div>`;
   } else if (s.type === 'sources') {
     H.innerHTML = `<h2>${fmt(s.title || 'Sources')}</h2><div class="panel src">${(s.items || []).filter(x => x && x[0]).map(([a, u]) => /^https?:\/\//.test(u || '') ? `<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a></div>` : `<div>${esc(a)}</div>`).join('')}</div>`;
   }
@@ -236,6 +246,22 @@ addEventListener('keydown', e => {
   else if (k === 'l' || k === 'L') setLow(!low);
 });
 $('#stage').addEventListener('click', () => { if (!LIVE_TYPES.has(SLIDES[idx].type)) next(); });
+
+/* ---------- keep an open presentation up to date ---------- */
+let pending = null;
+function stamp() { const v = $('#ver'); if (v && content && content.updated && !isDraft) { const d = new Date(content.updated); if (!isNaN(d)) v.textContent = ' · slides updated ' + d.toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } }
+stamp();
+if (!isDraft) setInterval(async () => {
+  if (document.hidden) return;
+  try {
+    const c = await loadContent();
+    if ((c.site | 0) > SITE) { if (!LIVE_TYPES.has(SLIDES[idx].type)) refreshSite(c.site); return; }
+    if (c.updated === (pending || content).updated) return;
+    if (LIVE_TYPES.has(SLIDES[idx].type)) { pending = c; return; }   // don't reshuffle slides mid-discussion
+    content = c; pending = null; useContent(c); go(idx, true); stamp();
+    const b = document.createElement('div'); b.className = 'banner'; b.textContent = 'Slides updated'; document.body.appendChild(b); setTimeout(() => b.remove(), 3000);
+  } catch (e) {}
+}, 30000);
 
 /* ---------- editor preview ---------- */
 if (isDraft) {

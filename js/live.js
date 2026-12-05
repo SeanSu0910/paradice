@@ -18,17 +18,38 @@ function firebaseRelay(base) {
   const url = p => `${base}/${parts(p).join('/')}.json`;
   return {
     mode: 'firebase',
-    listen(path, cb, onStatus) {
-      let tree = null, es, dead = false, retry;
+    // A live stream, plus a backup: phones often let a stream go quiet without any error
+    // (screen dims, switching apps, wifi to data). So we also re-check the data every few
+    // seconds, restart a stream that has been silent too long, and re-check when the page comes back.
+    listen(path, cb, onStatus, opts = {}) {
+      let tree = null, es, dead = false, retry, last = Date.now(), seen = '';
+      const emit = () => { const j = JSON.stringify(tree); if (j === seen) return; seen = j; cb(tree); };
       const open = () => {
+        try { es && es.close(); } catch (e) {}
+        last = Date.now();
         es = new EventSource(url(path));
-        es.addEventListener('put', e => { const { path: p, data } = JSON.parse(e.data); tree = p === '/' ? clean(data) : setAt(tree && typeof tree === 'object' ? tree : {}, p, data); cb(tree); onStatus && onStatus('live'); });
-        es.addEventListener('patch', e => { const { path: p, data } = JSON.parse(e.data); tree = tree && typeof tree === 'object' ? tree : {}; for (const k in data) setAt(tree, parts(p).concat(k).join('/'), data[k]); cb(tree); });
+        es.onopen = () => { last = Date.now(); };
+        es.addEventListener('put', e => { last = Date.now(); const { path: p, data } = JSON.parse(e.data); tree = p === '/' ? clean(data) : setAt(tree && typeof tree === 'object' ? tree : {}, p, data); emit(); onStatus && onStatus('live'); });
+        es.addEventListener('patch', e => { last = Date.now(); const { path: p, data } = JSON.parse(e.data); tree = tree && typeof tree === 'object' ? tree : {}; for (const k in data) setAt(tree, parts(p).concat(k).join('/'), data[k]); emit(); });
+        es.addEventListener('keep-alive', () => { last = Date.now(); });
         es.addEventListener('cancel', () => onStatus && onStatus('blocked'));
-        es.onerror = () => { onStatus && onStatus('offline'); if (es.readyState === 2 && !dead) { clearTimeout(retry); retry = setTimeout(open, 3000); } };
+        es.onerror = () => { onStatus && onStatus('offline'); if (es.readyState === 2 && !dead) { clearTimeout(retry); retry = setTimeout(open, 2000); } };
+      };
+      const poll = async () => {
+        if (dead || document.hidden) return;
+        try {
+          const r = await fetch(url(path) + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok || dead) return;
+          tree = clean(await r.json()); emit(); onStatus && onStatus('live');
+        } catch (e) {}
       };
       open();
-      return () => { dead = true; clearTimeout(retry); es && es.close(); };
+      const watch = setInterval(() => { if (!dead && !document.hidden && Date.now() - last > 40000) open(); }, 5000);
+      const timer = opts.poll ? setInterval(poll, opts.poll) : null;
+      const back = () => { if (document.hidden || dead) return; poll(); if (!es || es.readyState === 2 || Date.now() - last > 40000) open(); };
+      document.addEventListener('visibilitychange', back);
+      addEventListener('pageshow', back); addEventListener('online', back); addEventListener('focus', back);
+      return () => { dead = true; clearTimeout(retry); clearInterval(watch); clearInterval(timer); document.removeEventListener('visibilitychange', back); removeEventListener('pageshow', back); removeEventListener('online', back); removeEventListener('focus', back); try { es && es.close(); } catch (e) {} };
     },
     async set(path, val) { const r = await fetch(url(path), { method: 'PUT', body: JSON.stringify(val) }); if (!r.ok) throw new Error('write ' + r.status); },
     async push(path, val) { const r = await fetch(url(path), { method: 'POST', body: JSON.stringify(val) }); if (!r.ok) throw new Error('write ' + r.status); },

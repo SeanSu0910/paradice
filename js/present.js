@@ -8,7 +8,7 @@ const ls = { get(k, d) { try { const v = localStorage.getItem('paradice.' + k); 
 const money = n => '$' + Number(n).toLocaleString('en-CA');
 const PHASES = [['vote', 'Vote'], ['talk', 'Talk'], ['revote', 'Re-vote'], ['result', 'Result']];
 const BINS = 10;
-const SITE = 2;   // bump when the site's code changes; content.json carries the same number
+const SITE = 3;   // bump when the site's code changes; content.json carries the same number
 
 /* ---------- content ---------- */
 let SLIDES = [], ACTS = [];
@@ -101,7 +101,7 @@ function go(i, instant) {
 /* ---------- live room ---------- */
 function ensureRoom() {
   if (!room) { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; room = Array.from({ length: 4 }, () => A[Math.floor(Math.random() * A.length)]).join(''); ss.set('room', room); }
-  if (!stopListen) stopListen = relay.listen(`rooms/${room}`, d => { roomData = d || {}; update(); }, st => { relayStatus = st; update(); });
+  if (!stopListen) stopListen = relay.listen(`rooms/${room}`, d => { roomData = d || {}; update(); }, st => { relayStatus = st; update(); }, { poll: 3000 });
 }
 function newRoom() {
   if (stopListen) { stopListen(); stopListen = null; }

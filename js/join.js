@@ -5,7 +5,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const pid = playerId();
 const app = $('#app');
 let code = (location.hash.slice(1) || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
-let stop = null, lastKey = '', beat = null;
+let stop = null, lastKey = '', beat = null, lastT = 0;
 const checkIn = () => { if (code.length === 4 && !document.hidden) relay.set(`rooms/${code}/joins/${pid}`, Date.now()).catch(() => status('Can\'t reach the room. Check your connection.', true)); };
 addEventListener('pagehide', () => { if (code.length === 4) relay.remove(`rooms/${code}/joins/${pid}`, true).catch(() => {}); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIn(); });
@@ -23,13 +23,14 @@ function start() {
   checkIn();
   clearInterval(beat); beat = setInterval(checkIn, 15000);
   if (stop) stop();
-  stop = relay.listen(`rooms/${code}/state`, st => render(st || { mode: 'wait' }), s => {
+  lastT = 0;
+  stop = relay.listen(`rooms/${code}/state`, st => { st = st || { mode: 'wait' }; if (st.t && st.t < lastT) return; if (st.t) lastT = st.t; render(st); }, s => {
     if (s === 'offline' || s === 'blocked') status('Can\'t reach the room on this network. Try mobile data.', true);
     else if (s === 'local') status('Demo mode (same computer only).'); else status('');
-  });
+  }, { poll: 2000 });
 }
 
-const SITE = 2;
+const SITE = 3;
 let healed = false;
 function render(st) {
   if ((st.site | 0) > SITE && !healed) {   // this phone has old copies of the page: refresh them once

@@ -72,6 +72,27 @@ function words(s) {
   if (s.quote && s.quote[0]) h += `<blockquote class="quote">"${fmt(s.quote[0])}"${s.quote[1] ? `<cite>${fmt(s.quote[1])}</cite>` : ''}</blockquote>`;
   return h;
 }
+// Tell the 3D stage where the free space is (right of the text, left of the receipt), so it can centre the baby there.
+function textRight() {
+  const w = $('#words'); let r = 0;
+  const it = document.createTreeWalker(w, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  while (it.nextNode()) { const n = it.currentNode; if (!n.textContent.trim()) continue; rg.selectNodeContents(n); for (const b of rg.getClientRects()) r = Math.max(r, b.right); }
+  w.querySelectorAll('.cols > div, .cast span, blockquote').forEach(e => r = Math.max(r, e.getBoundingClientRect().right));
+  return r;
+}
+function frameStage() {
+  if (!stage.setFrame) return;
+  const W = innerWidth, H = innerHeight, s = SLIDES[idx];
+  if (W <= 900 || LIVE_TYPES.has(s.type)) { stage.setFrame(null); return; }
+  let left = Math.max(textRight(), W * 0.3) + 48, right = W - Math.max(40, W * 0.03);
+  const rc = $('#receipt');
+  if (!rc.hidden) { const cs = getComputedStyle(rc); right = Math.min(right, W - (parseFloat(cs.right) || 0) - rc.offsetWidth - 32); }
+  if (right - left < 300) left = Math.max(W * 0.3, right - 300);
+  const top = ($('header') ? $('header').getBoundingClientRect().bottom : 70) + 16, bottom = H - 96;
+  stage.setFrame({ left, right, top, bottom });
+}
+addEventListener('resize', () => requestAnimationFrame(frameStage));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => frameStage());
 let swap;
 function go(i, instant) {
   if (pending && !LIVE_TYPES.has((pending.slides[Math.max(0, Math.min(pending.slides.length - 1, i | 0))] || {}).type)) { useContent(pending); content = pending; pending = null; stamp(); }
@@ -88,11 +109,11 @@ function go(i, instant) {
   receipt(i);
   $('#notes').innerHTML = `<h3>Notes · ${i + 1}</h3><p>${s.notes ? fmt(s.notes) : 'No notes for this one.'}</p>`;
   if (!isDraft) { try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {} }
-  if (disc) { if (s.type !== 'sources') ensureRoom(); hub(s); publish(); }
+  if (disc) { stage.setFrame && stage.setFrame(null); if (s.type !== 'sources') ensureRoom(); hub(s); publish(); }
   else {
     const w = $('#words');
     clearTimeout(swap);
-    const paint = () => { w.className = 'words'; w.innerHTML = words(s); };
+    const paint = () => { w.className = 'words'; w.innerHTML = words(s); requestAnimationFrame(frameStage); };
     if (instant || !changed || !w.innerHTML) paint(); else { w.classList.add('out'); swap = setTimeout(paint, 280); }
     if (room) publish();
   }

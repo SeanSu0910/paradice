@@ -212,6 +212,35 @@ export function createStage(canvas) {
   const camPos = new THREE.Vector3(...CAMS.far[0]), camLook = new THREE.Vector3(...CAMS.far[1]);
   const bg = new THREE.Color(0xf6f4f0), bgT = new THREE.Color(0xf6f4f0);
   let low = false, discuss = false, W = 0, H = 0, last = performance.now(), skip = 0, fpsN = 0, fpsT = 0, autoLow = null;
+  // Auto-framing: keep the subject of each stage centred in the free space next to the text.
+  const SUBJ = { far: [dot], close: [egg, embryo], wide: [embryo, ...rivals, ...bars], helix: [helix], baby: [baby], baby2: [baby], baby3: [baby],
+    face: [baby], face2: [baby], ring: [baby, ...ghosts], ring2: [baby, ...ghosts], pod: [pod] };
+  let frameRect = null, framed = false;
+  const off = { x: 0, y: 0, f: 1 }, box = new THREE.Box3(), tmpBox = new THREE.Box3(), corner = new THREE.Vector3(), dir = new THREE.Vector3();
+  function subjectBox() {
+    box.makeEmpty();
+    for (const o of SUBJ[target.cam] || [baby]) { if (!o.visible) continue; tmpBox.setFromObject(o); if (!tmpBox.isEmpty()) box.union(tmpBox); }
+    return !box.isEmpty();
+  }
+  function frameSubject(dt) {
+    const { left: L, right: Rt, top: T, bottom: B } = frameRect;
+    dir.copy(cam.position).sub(camLook); cam.position.copy(camLook).addScaledVector(dir, off.f);
+    cam.clearViewOffset(); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    if (!subjectBox()) { cam.setViewOffset(W, H, off.x, off.y, W, H); cam.updateProjectionMatrix(); return; }
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam);
+      const px = (corner.x + 1) / 2 * W, py = (1 - corner.y) / 2 * H;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    }
+    const tx = (x0 + x1) / 2 - (L + Rt) / 2, ty = (y0 + y1) / 2 - (T + B) / 2;
+    const ratio = Math.max((x1 - x0) / (0.9 * (Rt - L)), (y1 - y0) / (0.88 * (B - T)));
+    const tf = Math.max(1, Math.min(2.6, off.f * ratio));
+    const k = framed ? 1 - Math.exp(-dt * 3.2) : 1; framed = true;
+    off.x += (tx - off.x) * k; off.y += (ty - off.y) * k; off.f += (tf - off.f) * (framed ? 1 - Math.exp(-dt * 2) : 1);
+    cam.setViewOffset(W, H, off.x, off.y, W, H); cam.updateProjectionMatrix();
+    scene.fog.near = 9 * off.f; scene.fog.far = 26 * off.f;   // pulling the camera back shouldn't fade the scene into the fog
+  }
   function size() {
     W = innerWidth; H = innerHeight;
     R.setPixelRatio(low ? 1 : Math.min(devicePixelRatio || 1, 1.75)); R.setSize(W, H, false);
@@ -237,6 +266,7 @@ export function createStage(canvas) {
     camPos.lerp(new THREE.Vector3((cp[0] + Math.sin(t * 0.17) * 0.35) * far, cp[1] * (far > 1 ? 1.3 : 1) + Math.sin(t * 0.11) * 0.12, cp[2] * far), ease('cam', dt) * 0.55);
     camLook.lerp(new THREE.Vector3(...cl), ease('cam', dt) * 0.55);
     cam.position.copy(camPos); cam.lookAt(camLook);
+    const autoFrame = frameRect && W > 900 && !discuss;
 
     // dot
     vis(dot, cur.dot); dot.scale.setScalar(Math.max(cur.dot, 0.001) * (1 + Math.sin(t * 2.2) * 0.08));
@@ -278,6 +308,7 @@ export function createStage(canvas) {
     // pod
     vis(pod, cur.pod); glass.material.opacity = cur.pod * 0.22; pod.scale.set(1, Math.max(0.001, cur.pod), 1); podRing.material.color.setHSL(0.45, 0.6, 0.45 + 0.1 * Math.sin(t * 2));
 
+    if (autoFrame) frameSubject(dt);
     R.render(scene, cam);
   }
   requestAnimationFrame(frame);
@@ -287,6 +318,7 @@ export function createStage(canvas) {
     go(name) { target = { ...(STAGES[name] || STAGES.void) }; },
     setLow(v) { low = v; size(); },
     setDiscuss(v) { discuss = v; size(); },
+    setFrame(r) { const was = !!frameRect; frameRect = r && r.right - r.left > 120 && r.bottom - r.top > 120 ? r : null; if (was && !frameRect) { framed = false; off.f = 1; scene.fog.near = 9; scene.fog.far = 26; size(); } },
     onSlow: null
   };
   return api;

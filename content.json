@@ -1,0 +1,326 @@
+{
+  "updated": "2026-12-05T00:00:00.000Z",
+  "slides": [
+    {
+      "type": "title",
+      "act": "Act 1 · The blank canvas",
+      "stage": "void",
+      "title": "Build-a-Baby",
+      "lead": "Every baby starts as a blank canvas. In 2026, some parents can start filling it in.",
+      "sub": "Designer babies in Oryx and Crake, and in the real world",
+      "cast": ["Sean", "Amir", "Matthew", "Ylan"],
+      "notes": "Sean. Ask for a show of hands: who would pick their future kid's eye colour if it were free? Remember the number; we come back to it."
+    },
+    {
+      "type": "text",
+      "act": "Act 1 · The blank canvas",
+      "stage": "egg",
+      "title": "What is a designer baby?",
+      "lead": "A child whose genes were chosen or changed before birth, not only to avoid disease but to pick traits.",
+      "cols": [
+        ["Choose", "Make several embryos, read their DNA, and pick one. Nothing is changed. This is legal and for sale today."],
+        ["Change", "Edit the DNA of an embryo directly. The edit passes to every future generation. Illegal in Canada."]
+      ],
+      "notes": "Sean. Everything in this presentation is one of these two. Keep coming back to \"choose\" vs \"change\"."
+    },
+    {
+      "type": "text",
+      "act": "Act 1 · The blank canvas",
+      "stage": "lineup",
+      "title": "How choosing works",
+      "bullets": [
+        "**Make embryos (IVF):** hormone shots grow many eggs, which are fertilized in a dish and grow for about five days",
+        "**Read them:** a few cells are taken from each embryo. Labs test for one known disease, or add up thousands of tiny DNA differences into a *polygenic score* for heart disease, height, even IQ",
+        "**Pick one:** the scores are odds, not promises. A \"smart\" embryo might mean a 60% chance of the top half at school"
+      ],
+      "notes": "Amir. Ontario pays for one IVF cycle per person, but not genetic testing (ontario.ca). Louise Brown, the first IVF baby (1978), was called \"unnatural\". The 60% example is from bioethicist Henry Greely (The Guardian, 2017). Medical genetics groups say polygenic embryo scores are not ready (NPR, 2026)."
+    },
+    {
+      "type": "text",
+      "act": "Act 1 · The blank canvas",
+      "stage": "fetus",
+      "title": "The menu is already real",
+      "bullets": [
+        "**Orchid**: disease risks only",
+        "**Herasight**: adds height, longevity and IQ",
+        "**Nucleus**: adds eye colour, hair colour, acne and left-handedness",
+        "Up to US$50,000, plus the cost of IVF"
+      ],
+      "quote": ["We help people have their best babies.", "Nucleus Genomics CEO, NPR, May 2026"],
+      "rc": [["IVF cycle", 18000]],
+      "notes": "Amir. From here the receipt starts. Prices on the receipt are Paradice's (made up); the US$50,000 figure is real (NPR)."
+    },
+    {
+      "type": "text",
+      "act": "Act 2 · Building the baby",
+      "stage": "healthy",
+      "title": "Option 1: No inherited disease",
+      "bullets": [
+        "The strongest case: families who have watched the same cancer hit generation after generation",
+        "In 2025 the UK reported 8 healthy babies born with DNA from three people, to avoid a deadly mitochondrial disease",
+        "Most people draw no line here. Should they?"
+      ],
+      "rc": [["Disease screening", 6000]],
+      "notes": "Amir. The Ezras (NPR, Sept 2026) carry an inherited colon-cancer gene. UK: mitochondrial donation, legal since 2015, results in NEJM July 2025."
+    },
+    {
+      "type": "text",
+      "act": "Act 2 · Building the baby",
+      "stage": "looks",
+      "title": "Option 2: Pick the sex and the looks",
+      "bullets": [
+        "Sex is the easiest thing to test for. In Canada, choosing it is illegal unless it prevents a sex-linked disease",
+        "Eye colour and hair colour are already on the menu. Nucleus advertised \"best babies\" across the New York subway",
+        "Crake gave every Craker the same green eyes. Harmless choice, or first step?"
+      ],
+      "rc": [["Choose the sex", null, "Banned in Canada"], ["Green eyes + hair colour", 8500]],
+      "notes": "Matthew. AHR Act s.5(1)(e). Ball (Guardian, 2017) notes sex selection still happens in places with a strong preference for boys. Ask the room: if looks are harmless, why does it feel different from disease screening?"
+    },
+    {
+      "type": "text",
+      "act": "Act 2 · Building the baby",
+      "stage": "brain",
+      "title": "Option 3: Pick the brain",
+      "bullets": [
+        "Companies already rank embryos by predicted IQ",
+        "A 2019 study found picking the \"best\" of five embryos gains only about 2.5 IQ points",
+        "A bioethicist warns of parents thinking: \"We paid for you to be smart\""
+      ],
+      "rc": [["Predicted IQ ranking", 25000]],
+      "notes": "Matthew. Karavani et al., Cell 2019. James Tabery, Univ. of Utah (NPR, May 2026): an \"illusion of control\" that blames the child."
+    },
+    {
+      "type": "text",
+      "act": "Act 2 · Building the baby",
+      "stage": "edit",
+      "title": "Option 4: Change, not choose",
+      "bullets": [
+        "**CRISPR** cuts DNA at an exact spot so it can be rewritten. Edit an embryo and the change goes to every child that person ever has",
+        "2018: He Jiankui edits twin girls, Lulu and Nana, to resist HIV. He goes to prison for three years",
+        "2026: Origin Genomics tests gene editors on donated embryos. Its CEO says *not* doing this research would be unethical"
+      ],
+      "rc": [["Gene edit (CRISPR)", null, "Crime in Canada"]],
+      "notes": "Matthew. Assisted Human Reproduction Act (2004), s. 5(1)(f): up to 10 years in prison or a $500,000 fine (s. 60). Nature (2019): other scientists knew about He's plan and stayed quiet."
+    },
+    {
+      "type": "text",
+      "act": "Act 3 · Who decides \"better\"?",
+      "stage": "ghosts",
+      "title": "We have tried \"better humans\" before",
+      "bullets": [
+        "1883: Francis Galton coins \"eugenics\", from the Greek for \"good birth\"",
+        "1928 to 1972: Alberta's Eugenics Board sterilizes about 2,800 people it calls \"unfit\"",
+        "Leilani Muir was sterilized after one IQ test. She sued Alberta and won in 1996"
+      ],
+      "notes": "Ylan. Our research beyond class (The Canadian Encyclopedia; CBC). Indigenous women were overrepresented among those sterilized."
+    },
+    {
+      "type": "text",
+      "act": "Act 3 · Who decides \"better\"?",
+      "stage": "ghosts2",
+      "title": "Now it is called a choice",
+      "bullets": [
+        "\"Liberal eugenics\": no government forcing anyone, just parents choosing",
+        "But choosing *for* one embryo means choosing *against* the others. Denmark now ends over 95% of pregnancies where Down syndrome is found",
+        "And only some can pay: up to US$50,000 on top of IVF"
+      ],
+      "quote": ["We should direct our efforts toward making better societies rather than making better people.", "Jan Grue, The Guardian, Oct 2026"],
+      "notes": "Ylan. The grey babies around ours are the embryos we didn't pick. Grue is a disabled writer; he says he would still take a cure for himself. In the novel, the price gap is the compounds vs the pleeblands."
+    },
+    {
+      "type": "text",
+      "act": "Act 4 · In the book, and everywhere else",
+      "stage": "craker",
+      "title": "Crake's catalogue: the Crakers",
+      "bullets": [
+        "Every skin colour, green eyes, a citrus smell, leaves for food, purring to heal (Ch. 1, 7)",
+        "No jealousy, no heartbreak: mating once every three years (Blue)",
+        "Crake doesn't just choose traits. He deletes the ones he decides are flaws"
+      ],
+      "quote": ["Hierarchy could not exist among them, because they lacked the neural complexes that would have created it.", "Oryx and Crake, \"Purring\" (Ch. 7)"],
+      "rc": [["Craker upgrade: no jealousy", null, "Everything has a price"]],
+      "notes": "Sean. If everyone has finished the book: Crake presents the Crakers as models of what families could choose for their children. Paradice is a designer-baby showroom."
+    },
+    {
+      "type": "text",
+      "act": "Act 4 · In the book, and everywhere else",
+      "stage": "craker2",
+      "title": "How Crake's world got there",
+      "bullets": [
+        "**Animals first:** pigoons grow human organs, and NooSkins grow new skin for rich customers. In 2025 a gene-edited pig kidney kept Tim Andrews off dialysis for 271 days",
+        "**People go along:** Sharon calls the work wrong and leaves; Jimmy's father keeps building. Scientists knew about He Jiankui's plan and stayed quiet",
+        "Designer babies need parents, clinics and investors who all say yes"
+      ],
+      "quote": ["Silence can often be a form of complicity.", "Jonathan Kimmelman, bioethicist, Nature, 2019"],
+      "notes": "Amir. NooSkins is the key: enhancement for profit, not medicine. Same move as screening for height. Ask: would you quit Jimmy's dad's job if it paid for your house?"
+    },
+    {
+      "type": "text",
+      "act": "Act 4 · In the book, and everywhere else",
+      "stage": "tarkan",
+      "title": "10 Minutes 38 Seconds in This Strange World",
+      "bullets": [
+        "A doctor tells Leila's father that her brother Tarkan \"is not normal\" (p. 82)",
+        "Baba sees Tarkan as God's punishment. Leila insists he \"understands everything\"",
+        "Her parents name her Afife Kamile, \"virtuous\" and \"perfect\". She becomes her own person anyway"
+      ],
+      "notes": "Sean and Amir (Shafak, Viking 2019). Screening would likely have meant no Tarkan. What would Leila's life have lost?"
+    },
+    {
+      "type": "text",
+      "act": "Act 4 · In the book, and everywhere else",
+      "stage": "tarkan",
+      "title": "Ragged Company",
+      "bullets": [
+        "Four homeless friends win $13.5 million but cannot claim it without ID",
+        "Society decides who counts, the same way Paradice decides which genes count",
+        "Their real worth is the chosen family they build"
+      ],
+      "notes": "Matthew and Ylan: add your page-numbered quote here (Wagamese, 2008)."
+    },
+    {
+      "type": "text",
+      "act": "Act 4 · In the book, and everywhere else",
+      "stage": "tarkan",
+      "title": "The same warning, other stories",
+      "bullets": [
+        "**Brave New World** (1932): babies grown in a hatchery and sorted into castes",
+        "**Gattaca** (1997): your genes decide your job. The industry now talks about a \"Gattaca stack\"",
+        "**Sartre**: we exist first, then choose who we are. A designed child gets chosen first"
+      ],
+      "notes": "Ylan. Also: Frankenstein (a creator who never thinks about what he owes his creation); Never Let Me Go (children raised as organ donors, like the pigoons); Hamlet, \"What a piece of work is a man!\" (II.ii)."
+    },
+    {
+      "type": "receipt",
+      "act": "The receipt",
+      "stage": "pod",
+      "title": "Your baby is ready.",
+      "lead": "Disease screened. Sex chosen where the law allows. Green eyes. Ranked for IQ. Edited where nobody is watching.",
+      "sub": "Is a child still a gift if you ordered it?",
+      "notes": "Sean. Pause on the total. Then: \"Now it is your turn.\" Move to the discussion."
+    },
+    {
+      "type": "join",
+      "act": "Discussion",
+      "stage": "pod",
+      "title": "Grab your phone",
+      "notes": "Wait until most of the class has joined (the counter goes up). Nobody signs in and answers are anonymous."
+    },
+    {
+      "type": "line",
+      "act": "Discussion",
+      "stage": "pod",
+      "title": "Where is your line?",
+      "lead": "For each one: allow it or ban it?",
+      "options": [
+        "Screen out a deadly childhood disease",
+        "Screen out a higher cancer risk later in life",
+        "Swap faulty mitochondria (DNA from three people)",
+        "Edit an embryo to remove a disease",
+        "Choose the sex",
+        "Choose eye or hair colour",
+        "Choose height",
+        "Choose the highest predicted IQ"
+      ],
+      "notes": "Give 60 seconds. Then read the result: where does the class draw the line? Ask someone who allowed eye colour and someone who banned it to explain."
+    },
+    {
+      "type": "question",
+      "act": "Discussion",
+      "stage": "pod",
+      "title": "Should parents be allowed to choose traits that have nothing to do with health, like eye colour or height?",
+      "a": "Never",
+      "b": "Their choice",
+      "push": "Parents already pay for tutors, braces and private schools. Why are genes different?",
+      "notes": "Their choice: freedom; parents already give kids every edge. Never: it turns kids into products; the line keeps moving (disease → eyes → IQ)."
+    },
+    {
+      "type": "question",
+      "act": "Discussion",
+      "stage": "ghosts2",
+      "title": "Is picking embryos just eugenics with better marketing?",
+      "a": "Totally different",
+      "b": "Same thing",
+      "push": "If millions of parents freely make the same choice, is the result any different from a government forcing it?",
+      "notes": "Same: choosing for means choosing against; Alberta's board also said it was making people better. Different: nobody is forced; it is a family's private choice."
+    },
+    {
+      "type": "question",
+      "act": "Discussion",
+      "stage": "price",
+      "title": "If designer babies become normal, will society become more equal or less equal?",
+      "a": "Less equal",
+      "b": "More equal",
+      "push": "Should OHIP pay for embryo screening so everyone gets it?",
+      "notes": "Less: US$50,000 plus IVF; a biological compound/pleebland gap. More: genetic luck is the most unfair lottery there is; public funding could even it out."
+    },
+    {
+      "type": "question",
+      "act": "Discussion",
+      "stage": "tarkan",
+      "title": "Does a world with fewer disabilities lose something, or only gain?",
+      "a": "Only gains",
+      "b": "Loses something real",
+      "push": "Is curing someone who exists different from preventing someone from being born?",
+      "notes": "Gains: suffering is real; Grue would take a cure. Loses: Tarkan shaped Leila's whole life; Grue: better societies, not better people; Denmark 95%."
+    },
+    {
+      "type": "question",
+      "act": "Discussion",
+      "stage": "craker",
+      "title": "Is Crake's Paradice just today's embryo screening taken to its logical end?",
+      "a": "Totally different",
+      "b": "Same road, further along",
+      "push": "Where on today's menu would Crake say: \"you're already doing what I did\"?",
+      "notes": "Same road: both decide which traits are flaws; Paradice was a showroom for parents. Different: Crake edits a whole species and deletes emotions; parents pick one child from their own embryos."
+    },
+    {
+      "type": "question",
+      "act": "Discussion",
+      "stage": "pod",
+      "title": "If your traits had been picked before you were born, would you still be free to become who you want?",
+      "a": "Not free",
+      "b": "Still free",
+      "push": "Would you want to know which of your traits were picked?",
+      "notes": "Not free: Sartre, essence chosen first; \"we paid for you to be smart\". Still free: predictions are weak, genes are not destiny; Leila became herself despite a \"perfect\" name."
+    },
+    {
+      "type": "pick",
+      "act": "Discussion",
+      "stage": "pod",
+      "title": "What is Atwood warning us about most?",
+      "options": [
+        "Greed: science for profit",
+        "Control: deciding who gets born",
+        "Inequality: the rich get the upgrade",
+        "Playing God",
+        "Silence: people who go along"
+      ],
+      "notes": "Read the top answer aloud and ask one person who picked it to say why. Then each of us gives a one-sentence closer. Thank the class."
+    },
+    {
+      "type": "sources",
+      "act": "Sources",
+      "stage": "void",
+      "title": "Sources",
+      "items": [
+        ["Atwood, Oryx and Crake (2003)"],
+        ["Shafak, 10 Minutes 38 Seconds in This Strange World (Viking, 2019)"],
+        ["Wagamese, Ragged Company (Doubleday Canada, 2008)"],
+        ["NPR: These companies help parents try to pick their babies' traits (May 2026)", "https://www.npr.org/2026/05/06/nx-s1-5704317/genetic-embryo-screening"],
+        ["NPR: Origin Genomics and gene-edited embryos (Sept 2026)", "https://www.npr.org/2026/09/29/nx-s1-5950439/embryo-gene-editing-babies-biotech"],
+        ["The Guardian: Would you pay to have the \"best baby\"? (Oct 2026)", "https://www.theguardian.com/news/ng-interactive/2026/oct/27/would-you-pay-to-have-the-best-baby-liberal-eugenics-and-the-troubling-quest-for-human-perfection"],
+        ["The Guardian: Designer babies, an ethical horror waiting to happen? (2017)", "https://www.theguardian.com/science/2017/jan/08/designer-babies-ethical-horror-waiting-to-happen"],
+        ["Karavani et al., Screening human embryos for polygenic traits has limited utility, Cell (2019)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6957074/"],
+        ["Nature: What's next for CRISPR babies? (2019); Call to safeguard CRISPR babies (2022)"],
+        ["Scientific American: CRISPR babies scientist sentenced to 3 years in prison (2019)", "https://www.scientificamerican.com/article/crispr-babies-scientist-sentenced-to-3-years-in-prison/"],
+        ["Harvard Medical School: pig kidney to human kidney (Sept 2026)", "https://hms.harvard.edu/news/patient-who-received-pig-kidney-becomes-first-progress-human-kidney-transplant"],
+        ["Assisted Human Reproduction Act, S.C. 2004, c. 2, s. 5 and s. 60", "https://laws-lois.justice.gc.ca/eng/acts/a-13.4/section-5.html"],
+        ["Government of Ontario: Get fertility treatments", "https://www.ontario.ca/page/get-fertility-treatments"],
+        ["Newcastle University: Eight babies born after mitochondrial donation (July 2025)", "https://www.ncl.ac.uk/press/articles/latest/2025/07/mitochondrialdonationtreatment"],
+        ["The Canadian Encyclopedia: Eugenics, Keeping Canada Sane", "https://www.thecanadianencyclopedia.ca/article/eugenics-keeping-canada-sane-feature/"],
+        ["CBC News: Alberta's sex sterilizations re-examined", "https://www.cbc.ca/news/canada/edmonton/alberta-s-sex-sterilizations-re-examined-1.871749"]
+      ]
+    }
+  ]
+}

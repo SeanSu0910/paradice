@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit slides · Paradice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6f4f0' stroke='%230b8a66' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<style>
+body{font-size:15px;display:grid;grid-template-rows:auto auto 1fr;height:100vh;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font:800 18px Outfit,sans-serif}
+.mark i{width:20px;height:20px;border-radius:50%;border:3px solid var(--green);display:grid;place-items:center}
+.mark i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--citrus)}
+.state{font-weight:700;color:var(--soft);font-size:14px}
+.state.dirty{color:var(--citrus)}.state.ok{color:var(--green)}.state.bad{color:var(--red)}
+.sp{flex:1}
+.btn{height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;padding:0 14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit;white-space:nowrap}
+.btn:hover{border-color:rgba(20,32,29,.3)}
+.btn.primary{background:var(--green);color:#fff;border-color:transparent}
+.btn.dark{background:var(--ink);color:#fff;border-color:transparent}
+.btn.sm{height:32px;padding:0 10px;font-size:13.5px;border-radius:8px}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.banner{display:none;padding:10px 18px;background:#fff4ea;border-bottom:1px solid #ffd9bd;font-weight:600;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.on{display:flex}
+main{display:grid;grid-template-columns:290px minmax(380px,1fr) minmax(360px,1.15fr);min-height:0}
+.list{border-right:1px solid var(--line);overflow:auto;padding:10px;background:#fbfaf7;display:flex;flex-direction:column;gap:4px}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 8px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;user-select:none}
+.row:hover{background:#fff}
+.row.sel{background:#fff;border-color:var(--green)}
+.row .n{font:800 13px Outfit,sans-serif;color:var(--faint);text-align:right}
+.row .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .k{font-size:11px;font-weight:800;color:var(--soft);background:var(--bg);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.row .k.live{color:var(--citrus)}
+.row.drag{opacity:.4}
+.row.over-top{box-shadow:0 -3px 0 var(--citrus)}.row.over-bot{box-shadow:0 3px 0 var(--citrus)}
+.actsep{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:10px 8px 2px}
+.listtools{display:flex;gap:6px;flex-wrap:wrap;padding:8px 2px;position:sticky;bottom:-10px;background:#fbfaf7;border-top:1px solid var(--line);margin-top:auto}
+.form{overflow:auto;padding:18px 22px 60px}
+.form h2{font-size:22px;margin:0 0 4px}
+.form .hint{color:var(--soft);font-size:13.5px;margin:0 0 16px}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f > label{font-weight:800;font-size:13.5px}
+.f small{color:var(--faint);font-size:12.5px}
+.f input,.f textarea,.f select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;font-size:15px}
+.f textarea{resize:vertical;min-height:70px;line-height:1.45}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:#fff}
+.rc{display:grid;grid-template-columns:1fr 110px 1fr 32px;gap:6px;align-items:center}
+.rc input{padding:7px 9px}
+.x{width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--faint);font-size:18px}
+.x:hover{color:var(--red);background:#fbebeb}
+.pv{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#eceae5}
+.pvbar{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;font-size:13.5px;color:var(--soft)}
+.screen{flex:1;position:relative;overflow:hidden;margin:0 14px 14px}
+.screen iframe{position:absolute;left:0;top:0;width:1366px;height:768px;border:0;transform-origin:0 0;border-radius:10px;background:var(--bg);box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+dialog{border:0;border-radius:18px;padding:22px 24px;max-width:560px;width:calc(100vw - 32px);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(20,32,29,.4)}
+dialog h3{font-size:22px;margin-bottom:8px}
+dialog ol{padding-left:1.2em;display:grid;gap:6px}
+dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:1100px){main{grid-template-columns:240px 1fr}.pv{display:none}}
+@media(max-width:720px){body{overflow:auto;height:auto;display:block}main{display:block}.list{max-height:40vh;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><i></i>Paradice</div><span style="font-weight:700;color:var(--soft)">Slide editor</span>
+  <span class="state" id="state">Loading…</span>
+  <span class="sp"></span>
+  <button class="btn sm" id="bUndo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+  <button class="btn sm" id="bRedo" title="Redo (Ctrl+Shift+Z)" disabled>↷ Redo</button>
+  <a class="btn sm" id="bOpen" href="index.html?draft=1" target="_blank" rel="noopener">Preview full screen</a>
+  <button class="btn sm danger" id="bDiscard" disabled>Discard changes</button>
+  <button class="btn primary" id="bPublish" disabled>Publish</button>
+  <button class="btn sm" id="bGear" title="GitHub connection">⚙</button>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <nav class="list" id="list" aria-label="Slides"></nav>
+  <section class="form" id="form"></section>
+  <section class="pv"><div class="pvbar">Preview <span class="sp"></span><span id="pvnum"></span></div><div class="screen" id="screen"><iframe id="frame" title="Slide preview"></iframe></div></section>
+</main>
+
+<dialog id="dlgToken">
+  <h3>Connect to GitHub (one time)</h3>
+  <p>Publishing saves your slides to the <b id="repoName"></b> repository. GitHub needs a key that only lets this editor change that one repo.</p>
+  <ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a> (signed in as the repo owner).</li>
+    <li>Name it "Paradice editor". Set an expiry after your presentation.</li>
+    <li>Repository access: <b>Only select repositories</b> → pick <b id="repoName2"></b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+    <li>Generate the token, copy it, and paste it here.</li>
+  </ol>
+  <div class="f" style="margin-top:12px"><label for="tok">Token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"><small>Saved only in this browser on this computer. Use ⚙ to remove it.</small></div>
+  <p style="font-size:13.5px;color:var(--soft)">No token? You can still edit <a id="ghEdit" target="_blank" rel="noopener">content.json on GitHub</a> directly.</p>
+  <div class="acts"><button class="btn danger" id="tokForget">Remove saved token</button><span class="sp"></span><button class="btn" id="tokCancel">Cancel</button><button class="btn primary" id="tokSave">Save and publish</button></div>
+</dialog>
+
+<dialog id="dlgAsk"><h3 id="askT"></h3><p id="askP"></p><div class="acts" id="askB"></div></dialog>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/edit.js"></script>
+</body>
+</html>

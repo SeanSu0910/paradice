@@ -33,7 +33,7 @@ const SPEED = { pick: 0.7, ghosts: 1.4, baby: 1.6, pod: 1.2, dim: 1.5 };
 const CAMS = {
   far:   [[0, 1.0, 9.5], [0, 0.4, 0]],
   close: [[0.3, 0.7, 4.1], [0, 0.35, 0]],
-  wide:  [[0, 2.3, 9.8], [0, 0.6, 0]],
+  wide:  [[0, 2.9, 12.8], [0, 0.6, 0]],
   helix: [[2.8, 1.5, 6.6], [0, 0.55, 0]],
   baby:  [[0, 0.95, 5.7], [0, 0.3, 0]],
   baby2: [[-3.3, 1.4, 4.9], [0, 0.35, 0]],
@@ -216,7 +216,7 @@ export function createStage(canvas) {
     W = innerWidth; H = innerHeight;
     R.setPixelRatio(low ? 1 : Math.min(devicePixelRatio || 1, 1.75)); R.setSize(W, H, false);
     cam.aspect = W / H;
-    if (W > 900 && !discuss) cam.setViewOffset(W, H, -W * 0.17, 0, W, H);
+    if (W > 900 && !discuss) cam.setViewOffset(W, H, -W * 0.14, 0, W, H);
     else if (W > 900 && discuss) cam.setViewOffset(W, H, -W * 0.3, -H * 0.05, W, H);
     else cam.setViewOffset(W, H, 0, H * 0.16, W, H);
     cam.updateProjectionMatrix();

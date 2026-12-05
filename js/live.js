@@ -53,15 +53,13 @@ function localRelay() {
   };
 }
 
-export const relay = FIREBASE_URL ? firebaseRelay(FIREBASE_URL) : localRelay();
-export const isLive = !!FIREBASE_URL;
+// The editor's preview (?draft) never touches the real rooms.
+const draft = new URLSearchParams(location.search).has('draft');
+export const isLive = !!FIREBASE_URL && !draft;
+export const relay = isLive ? firebaseRelay(FIREBASE_URL) : localRelay();
 
 export function playerId() {
   const q = new URLSearchParams(location.search).get('pid'); if (q) return 'p' + q.replace(/[^a-z0-9]/gi, '').slice(0, 20);
   try { let id = localStorage.getItem('paradice.pid'); if (!id) { id = 'p' + newKey(); localStorage.setItem('paradice.pid', id); } return id; }
   catch (e) { return 'p' + newKey(); }
 }
-
-// Words nobody should see on a projector get blurred until a presenter reveals them.
-const BAD = /\b(f+u+c+k\w*|sh[i1]t\w*|b[i1]tch\w*|c+u+n+t\w*|d[i1]ck\w*|pussy|cock\w*|n[i1]gg\w*|fag\w*|retard\w*|slut\w*|whore\w*|porn\w*|sex+y)\b/i;
-export const flagged = s => BAD.test(String(s || ''));

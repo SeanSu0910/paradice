@@ -84,9 +84,11 @@ function frameStage() {
   if (!stage.setFrame) return;
   const W = innerWidth, H = innerHeight, s = SLIDES[idx];
   if (W <= 900 || LIVE_TYPES.has(s.type)) { stage.setFrame(null); return; }
-  let left = Math.max(textRight(), W * 0.3) + 48, right = W - Math.max(40, W * 0.03);
+  // centre halfway between the end of the text and the right edge of the screen
+  let left = Math.max(textRight(), W * 0.3) + 24, right = W - 24;
   const rc = $('#receipt');
-  if (!rc.hidden) { const cs = getComputedStyle(rc); right = Math.min(right, W - (parseFloat(cs.right) || 0) - rc.offsetWidth - 32); }
+  // only the big receipt on the receipt slide needs room of its own
+  if (!rc.hidden && s.type === 'receipt') { const cs = getComputedStyle(rc); right = Math.min(right, W - (parseFloat(cs.right) || 0) - rc.offsetWidth - 32); }
   if (right - left < 300) left = Math.max(W * 0.3, right - 300);
   const top = ($('header') ? $('header').getBoundingClientRect().bottom : 70) + 16, bottom = H - 96;
   stage.setFrame({ left, right, top, bottom });

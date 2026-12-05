@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T00:00:00.000Z",
+  "updated": "2026-12-05T18:39:59.770Z",
   "slides": [
     {
       "type": "title",
@@ -8,7 +8,12 @@
       "title": "Build-a-Baby",
       "lead": "Every baby starts as a blank canvas. In 2026, some parents can start filling it in.",
       "sub": "Designer babies in Oryx and Crake, and in the real world",
-      "cast": ["Sean", "Amir", "Matthew", "Ylan"],
+      "cast": [
+        "Sean",
+        "Amir",
+        "Matthew",
+        "Ylan"
+      ],
       "notes": "Sean. Ask for a show of hands: who would pick their future kid's eye colour if it were free? Remember the number; we come back to it."
     },
     {
@@ -18,8 +23,14 @@
       "title": "What is a designer baby?",
       "lead": "A child whose genes were chosen or changed before birth, not only to avoid disease but to pick traits.",
       "cols": [
-        ["Choose", "Make several embryos, read their DNA, and pick one. Nothing is changed. This is legal and for sale today."],
-        ["Change", "Edit the DNA of an embryo directly. The edit passes to every future generation. Illegal in Canada."]
+        [
+          "Choose",
+          "Make several embryos, read their DNA, and pick one. Nothing is changed. This is legal and for sale today."
+        ],
+        [
+          "Change",
+          "Edit the DNA of an embryo directly. The edit passes to every future generation. Illegal in Canada."
+        ]
       ],
       "notes": "Sean. Everything in this presentation is one of these two. Keep coming back to \"choose\" vs \"change\"."
     },
@@ -29,7 +40,7 @@
       "stage": "lineup",
       "title": "How choosing works",
       "bullets": [
-        "**Make embryos (IVF):** hormone shots grow many eggs, which are fertilized in a dish and grow for about five days",
+        "**Make embryos (IVF):** women are given hormone shots to grow multiple eggs, which are then fertilized in a dish and grown for about five days",
         "**Read them:** a few cells are taken from each embryo. Labs test for one known disease, or add up thousands of tiny DNA differences into a *polygenic score* for heart disease, height, even IQ",
         "**Pick one:** the scores are odds, not promises. A \"smart\" embryo might mean a 60% chance of the top half at school"
       ],
@@ -39,41 +50,64 @@
       "type": "text",
       "act": "Act 1 · The blank canvas",
       "stage": "fetus",
-      "title": "The menu is already real",
+      "title": "What can they buy?",
       "bullets": [
         "**Orchid**: disease risks only",
         "**Herasight**: adds height, longevity and IQ",
         "**Nucleus**: adds eye colour, hair colour, acne and left-handedness",
         "Up to US$50,000, plus the cost of IVF"
       ],
-      "quote": ["We help people have their best babies.", "Nucleus Genomics CEO, NPR, May 2026"],
-      "rc": [["IVF cycle", 18000]],
+      "quote": [
+        "We help people have their best babies.",
+        "Nucleus Genomics CEO, NPR, May 2026"
+      ],
+      "rc": [
+        [
+          "IVF cycle",
+          18000
+        ]
+      ],
       "notes": "Amir. From here the receipt starts. Prices on the receipt are Paradice's (made up); the US$50,000 figure is real (NPR)."
     },
     {
       "type": "text",
       "act": "Act 2 · Building the baby",
       "stage": "healthy",
-      "title": "Option 1: No inherited disease",
+      "title": "Option 1: No inherited diseases",
       "bullets": [
-        "The strongest case: families who have watched the same cancer hit generation after generation",
+        "Families have watched the same disease affect generation after generation",
         "In 2025 the UK reported 8 healthy babies born with DNA from three people, to avoid a deadly mitochondrial disease",
-        "Most people draw no line here. Should they?"
+        "Most people stop here, but should they?"
       ],
-      "rc": [["Disease screening", 6000]],
+      "rc": [
+        [
+          "Disease screening",
+          6000
+        ]
+      ],
       "notes": "Amir. The Ezras (NPR, Sept 2026) carry an inherited colon-cancer gene. UK: mitochondrial donation, legal since 2015, results in NEJM July 2025."
     },
     {
       "type": "text",
       "act": "Act 2 · Building the baby",
       "stage": "looks",
-      "title": "Option 2: Pick the sex and the looks",
+      "title": "Option 2: Pick the gender and the looks",
       "bullets": [
-        "Sex is the easiest thing to test for. In Canada, choosing it is illegal unless it prevents a sex-linked disease",
-        "Eye colour and hair colour are already on the menu. Nucleus advertised \"best babies\" across the New York subway",
+        "Gender is the easiest thing to test for. In Canada, choosing is illegal unless it prevents a sex-linked disease",
+        "Eye colour and hair colour are already popular screening options. Nucleus advertised \"best babies\" across the New York subway",
         "Crake gave every Craker the same green eyes. Harmless choice, or first step?"
       ],
-      "rc": [["Choose the sex", null, "Banned in Canada"], ["Green eyes + hair colour", 8500]],
+      "rc": [
+        [
+          "Choose the sex",
+          null,
+          "Banned in Canada"
+        ],
+        [
+          "Green eyes + hair colour",
+          8500
+        ]
+      ],
       "notes": "Matthew. AHR Act s.5(1)(e). Ball (Guardian, 2017) notes sex selection still happens in places with a strong preference for boys. Ask the room: if looks are harmless, why does it feel different from disease screening?"
     },
     {
@@ -83,10 +117,15 @@
       "title": "Option 3: Pick the brain",
       "bullets": [
         "Companies already rank embryos by predicted IQ",
-        "A 2019 study found picking the \"best\" of five embryos gains only about 2.5 IQ points",
-        "A bioethicist warns of parents thinking: \"We paid for you to be smart\""
+        "In a 2019 study, scientists found that picking the \"best\" embryo, only gains only about 2.5 IQ points",
+        "A bioethicist warns of parents thinking: \"We paid for you to be smart. So why aren't you doing well in school?\""
       ],
-      "rc": [["Predicted IQ ranking", 25000]],
+      "rc": [
+        [
+          "Predicted IQ ranking",
+          25000
+        ]
+      ],
       "notes": "Matthew. Karavani et al., Cell 2019. James Tabery, Univ. of Utah (NPR, May 2026): an \"illusion of control\" that blames the child."
     },
     {
@@ -95,18 +134,24 @@
       "stage": "edit",
       "title": "Option 4: Change, not choose",
       "bullets": [
-        "**CRISPR** cuts DNA at an exact spot so it can be rewritten. Edit an embryo and the change goes to every child that person ever has",
-        "2018: He Jiankui edits twin girls, Lulu and Nana, to resist HIV. He goes to prison for three years",
-        "2026: Origin Genomics tests gene editors on donated embryos. Its CEO says *not* doing this research would be unethical"
+        "**CRISPR** cuts DNA at an exact spot so it can be rewritten. The edited embryo passes down the changes to every child that person ever has",
+        "**2018:** He Jiankui edits twin girls, Lulu and Nana, to resist HIV. He goes to prison for three years",
+        "**2026:** Origin Genomics tests gene editors on donated embryos. Its CEO says **not** doing this research would be unethical"
       ],
-      "rc": [["Gene edit (CRISPR)", null, "Crime in Canada"]],
+      "rc": [
+        [
+          "Gene edit (CRISPR)",
+          null,
+          "Crime in Canada"
+        ]
+      ],
       "notes": "Matthew. Assisted Human Reproduction Act (2004), s. 5(1)(f): up to 10 years in prison or a $500,000 fine (s. 60). Nature (2019): other scientists knew about He's plan and stayed quiet."
     },
     {
       "type": "text",
       "act": "Act 3 · Who decides \"better\"?",
       "stage": "ghosts",
-      "title": "We have tried \"better humans\" before",
+      "title": "We *have* tried \"better humans\" before",
       "bullets": [
         "1883: Francis Galton coins \"eugenics\", from the Greek for \"good birth\"",
         "1928 to 1972: Alberta's Eugenics Board sterilizes about 2,800 people it calls \"unfit\"",
@@ -124,21 +169,33 @@
         "But choosing *for* one embryo means choosing *against* the others. Denmark now ends over 95% of pregnancies where Down syndrome is found",
         "And only some can pay: up to US$50,000 on top of IVF"
       ],
-      "quote": ["We should direct our efforts toward making better societies rather than making better people.", "Jan Grue, The Guardian, Oct 2026"],
+      "quote": [
+        "We should direct our efforts toward making better societies rather than making better people.",
+        "Jan Grue, The Guardian, Oct 2026"
+      ],
       "notes": "Ylan. The grey babies around ours are the embryos we didn't pick. Grue is a disabled writer; he says he would still take a cure for himself. In the novel, the price gap is the compounds vs the pleeblands."
     },
     {
       "type": "text",
       "act": "Act 4 · In the book, and everywhere else",
       "stage": "craker",
-      "title": "Crake's catalogue: the Crakers",
+      "title": "Crake's choice: the Crakers",
       "bullets": [
-        "Every skin colour, green eyes, a citrus smell, leaves for food, purring to heal (Ch. 1, 7)",
+        "**The Crakers:** All have the same skin colour, green eyes, a citrus smell, leaves for food, purrs to heal (Ch. 1, 7)",
         "No jealousy, no heartbreak: mating once every three years (Blue)",
-        "Crake doesn't just choose traits. He deletes the ones he decides are flaws"
+        "Crake doesn't just choose traits rather, he deletes the ones he decides are flaws"
       ],
-      "quote": ["Hierarchy could not exist among them, because they lacked the neural complexes that would have created it.", "Oryx and Crake, \"Purring\" (Ch. 7)"],
-      "rc": [["Craker upgrade: no jealousy", null, "Everything has a price"]],
+      "quote": [
+        "Hierarchy could not exist among them, because they lacked the neural complexes that would have created it.",
+        "Oryx and Crake, \"Purring\" (Ch. 7)"
+      ],
+      "rc": [
+        [
+          "Craker upgrade: no jealousy",
+          null,
+          "Everything has a price"
+        ]
+      ],
       "notes": "Sean. If everyone has finished the book: Crake presents the Crakers as models of what families could choose for their children. Paradice is a designer-baby showroom."
     },
     {
@@ -148,10 +205,14 @@
       "title": "How Crake's world got there",
       "bullets": [
         "**Animals first:** pigoons grow human organs, and NooSkins grow new skin for rich customers. In 2025 a gene-edited pig kidney kept Tim Andrews off dialysis for 271 days",
-        "**People go along:** Sharon calls the work wrong and leaves; Jimmy's father keeps building. Scientists knew about He Jiankui's plan and stayed quiet",
+        "**People go along:** Sharon calls the work wrong and leaves; Jimmy's father keeps building.",
+        "Just like how scientists knew about He Jiankui's plan and stayed quiet",
         "Designer babies need parents, clinics and investors who all say yes"
       ],
-      "quote": ["Silence can often be a form of complicity.", "Jonathan Kimmelman, bioethicist, Nature, 2019"],
+      "quote": [
+        "Silence can often be a form of complicity.",
+        "Jonathan Kimmelman, bioethicist, Nature, 2019"
+      ],
       "notes": "Amir. NooSkins is the key: enhancement for profit, not medicine. Same move as screening for height. Ask: would you quit Jimmy's dad's job if it paid for your house?"
     },
     {
@@ -304,22 +365,66 @@
       "stage": "void",
       "title": "Sources",
       "items": [
-        ["Atwood, Oryx and Crake (2003)"],
-        ["Shafak, 10 Minutes 38 Seconds in This Strange World (Viking, 2019)"],
-        ["Wagamese, Ragged Company (Doubleday Canada, 2008)"],
-        ["NPR: These companies help parents try to pick their babies' traits (May 2026)", "https://www.npr.org/2026/05/06/nx-s1-5704317/genetic-embryo-screening"],
-        ["NPR: Origin Genomics and gene-edited embryos (Sept 2026)", "https://www.npr.org/2026/09/29/nx-s1-5950439/embryo-gene-editing-babies-biotech"],
-        ["The Guardian: Would you pay to have the \"best baby\"? (Oct 2026)", "https://www.theguardian.com/news/ng-interactive/2026/oct/27/would-you-pay-to-have-the-best-baby-liberal-eugenics-and-the-troubling-quest-for-human-perfection"],
-        ["The Guardian: Designer babies, an ethical horror waiting to happen? (2017)", "https://www.theguardian.com/science/2017/jan/08/designer-babies-ethical-horror-waiting-to-happen"],
-        ["Karavani et al., Screening human embryos for polygenic traits has limited utility, Cell (2019)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6957074/"],
-        ["Nature: What's next for CRISPR babies? (2019); Call to safeguard CRISPR babies (2022)"],
-        ["Scientific American: CRISPR babies scientist sentenced to 3 years in prison (2019)", "https://www.scientificamerican.com/article/crispr-babies-scientist-sentenced-to-3-years-in-prison/"],
-        ["Harvard Medical School: pig kidney to human kidney (Sept 2026)", "https://hms.harvard.edu/news/patient-who-received-pig-kidney-becomes-first-progress-human-kidney-transplant"],
-        ["Assisted Human Reproduction Act, S.C. 2004, c. 2, s. 5 and s. 60", "https://laws-lois.justice.gc.ca/eng/acts/a-13.4/section-5.html"],
-        ["Government of Ontario: Get fertility treatments", "https://www.ontario.ca/page/get-fertility-treatments"],
-        ["Newcastle University: Eight babies born after mitochondrial donation (July 2025)", "https://www.ncl.ac.uk/press/articles/latest/2025/07/mitochondrialdonationtreatment"],
-        ["The Canadian Encyclopedia: Eugenics, Keeping Canada Sane", "https://www.thecanadianencyclopedia.ca/article/eugenics-keeping-canada-sane-feature/"],
-        ["CBC News: Alberta's sex sterilizations re-examined", "https://www.cbc.ca/news/canada/edmonton/alberta-s-sex-sterilizations-re-examined-1.871749"]
+        [
+          "Atwood, Oryx and Crake (2003)"
+        ],
+        [
+          "Shafak, 10 Minutes 38 Seconds in This Strange World (Viking, 2019)"
+        ],
+        [
+          "Wagamese, Ragged Company (Doubleday Canada, 2008)"
+        ],
+        [
+          "NPR: These companies help parents try to pick their babies' traits (May 2026)",
+          "https://www.npr.org/2026/05/06/nx-s1-5704317/genetic-embryo-screening"
+        ],
+        [
+          "NPR: Origin Genomics and gene-edited embryos (Sept 2026)",
+          "https://www.npr.org/2026/09/29/nx-s1-5950439/embryo-gene-editing-babies-biotech"
+        ],
+        [
+          "The Guardian: Would you pay to have the \"best baby\"? (Oct 2026)",
+          "https://www.theguardian.com/news/ng-interactive/2026/oct/27/would-you-pay-to-have-the-best-baby-liberal-eugenics-and-the-troubling-quest-for-human-perfection"
+        ],
+        [
+          "The Guardian: Designer babies, an ethical horror waiting to happen? (2017)",
+          "https://www.theguardian.com/science/2017/jan/08/designer-babies-ethical-horror-waiting-to-happen"
+        ],
+        [
+          "Karavani et al., Screening human embryos for polygenic traits has limited utility, Cell (2019)",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6957074/"
+        ],
+        [
+          "Nature: What's next for CRISPR babies? (2019); Call to safeguard CRISPR babies (2022)"
+        ],
+        [
+          "Scientific American: CRISPR babies scientist sentenced to 3 years in prison (2019)",
+          "https://www.scientificamerican.com/article/crispr-babies-scientist-sentenced-to-3-years-in-prison/"
+        ],
+        [
+          "Harvard Medical School: pig kidney to human kidney (Sept 2026)",
+          "https://hms.harvard.edu/news/patient-who-received-pig-kidney-becomes-first-progress-human-kidney-transplant"
+        ],
+        [
+          "Assisted Human Reproduction Act, S.C. 2004, c. 2, s. 5 and s. 60",
+          "https://laws-lois.justice.gc.ca/eng/acts/a-13.4/section-5.html"
+        ],
+        [
+          "Government of Ontario: Get fertility treatments",
+          "https://www.ontario.ca/page/get-fertility-treatments"
+        ],
+        [
+          "Newcastle University: Eight babies born after mitochondrial donation (July 2025)",
+          "https://www.ncl.ac.uk/press/articles/latest/2025/07/mitochondrialdonationtreatment"
+        ],
+        [
+          "The Canadian Encyclopedia: Eugenics, Keeping Canada Sane",
+          "https://www.thecanadianencyclopedia.ca/article/eugenics-keeping-canada-sane-feature/"
+        ],
+        [
+          "CBC News: Alberta's sex sterilizations re-examined",
+          "https://www.cbc.ca/news/canada/edmonton/alberta-s-sex-sterilizations-re-examined-1.871749"
+        ]
       ]
     }
   ]

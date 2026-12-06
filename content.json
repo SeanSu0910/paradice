@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T20:59:52.579Z",
+  "updated": "2026-12-06T08:08:13.821Z",
   "slides": [
     {
       "type": "title",
@@ -153,9 +153,10 @@
       "stage": "ghosts",
       "title": "We *have* tried \"better humans\" before",
       "bullets": [
-        "1883: Francis Galton coins \"eugenics\", from the Greek for \"good birth\"",
-        "1928 to 1972: Alberta's Eugenics Board sterilizes about 2,800 people it calls \"unfit\"",
-        "Leilani Muir was sterilized after one IQ test. She sued Alberta and won in 1996"
+        "**1883:** Galton coins \"eugenics\", Greek for \"good birth\"",
+        "**1928 to 1972:** Alberta's Eugenics Board sterilizes about 2,800 people it calls \"unfit\"",
+        "Indigenous people sterilized at much higher rates than the rest of the population",
+        "**Leilani Muir:** sterilized at 14 after one IQ test, won her lawsuit in 1996"
       ],
       "notes": "Ylan. Our research beyond class (The Canadian Encyclopedia; CBC). Indigenous women were overrepresented among those sterilized."
     },
@@ -165,9 +166,10 @@
       "stage": "ghosts2",
       "title": "Now it is called a choice",
       "bullets": [
-        "\"Liberal eugenics\": no government forcing anyone, just parents choosing",
-        "But choosing *for* one embryo means choosing *against* the others. Denmark now ends over 95% of pregnancies where Down syndrome is found",
-        "And only some can pay: up to US$50,000 on top of IVF"
+        "No one is forced: \"liberal eugenics\" means parents choose",
+        "Choosing for one embryo means choosing against the others",
+        "Denmark: over 95% of pregnancies with Down syndrome now end in abortion",
+        "Only some can pay: up to US$50,000 on top of IVF"
       ],
       "quote": [
         "We should direct our efforts toward making better societies rather than making better people.",
@@ -181,9 +183,9 @@
       "stage": "craker",
       "title": "Crake's choice: the Crakers",
       "bullets": [
-        "**The Crakers:** Every skin colour, green eyes, a citrus smell, leaves for food, purrs to heal (Ch. 1, 7)",
-        "No jealousy, no heartbreak: mating once every three years (Blue)",
-        "Crake doesn't just choose traits rather, he deletes the ones he decides are flaws"
+        "**Built in:** every skin colour, green eyes, citrus smell, eat leaves, purr to heal",
+        "**No heartbreak:** no jealousy, mating once every three years",
+        "Crake decides \"better\" for everyone"
       ],
       "quote": [
         "Hierarchy could not exist among them, because they lacked the neural complexes that would have created it.",
@@ -204,10 +206,11 @@
       "stage": "craker2",
       "title": "How Crake's world got there",
       "bullets": [
-        "**Animals first:** pigoons grow human organs, and NooSkins grow new skin for rich customers. In 2025 a gene-edited pig kidney kept Tim Andrews off dialysis for 271 days",
-        "**People go along:** Sharon calls the work wrong and leaves; Jimmy's father keeps building.",
-        "Just like how scientists knew about He Jiankui's plan and stayed quiet",
-        "Designer babies need parents, clinics and investors who all say yes"
+        "**It started in the lab:** pigoons grow organs, NooSkins grow skin for the rich",
+        "**Real life:** gene-edited pig kidney kept Tim Andrews off dialysis for 271 days.",
+        "**Most people look away:** Sharon leaves, Jimmy's father keeps building",
+        "**Same here:** some scientists knew He Jiankui's plan and stayed quiet",
+        "Designer babies only happen if parents, clinics and investors all say yes."
       ],
       "quote": [
         "Silence can often be a form of complicity.",
@@ -404,7 +407,7 @@
         ],
         [
           "Newcastle University: Eight babies born after mitochondrial donation (July 2025)",
-          "https://www.ncl.ac.uk/press/articles/latest/2025/07/mitochondrialdonationtreatment"
+          "https://www.ncl.ac.uk/press/articles/archive/2025/07/mitochondrial-donation-treatment/"
         ],
         [
           "The Canadian Encyclopedia: Eugenics, Keeping Canada Sane",

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T17:12:39.786Z",
+  "updated": "2026-12-07T17:21:25.684Z",
   "slides": [
     {
       "type": "title",
@@ -309,7 +309,9 @@
         "The companies selling it",
         "Nobody: there is no \"better\""
       ],
-      "notes": "Ask what \"better\" means first, out loud. Crake's \"better\": no jealousy, no hierarchy, no art, no religion, and he alone decided. Ask one person who picked Parents and one who picked Nobody to explain. Link: Alberta's Eugenics Board also decided who was \"fit\" (1928 to 1972)."
+      "notes": "Ask what \"better\" means first, out loud. Crake's \"better\": no jealousy, no hierarchy, no art, no religion, and he alone decided. Ask one person who picked Parents and one who picked Nobody to explain. Link: Alberta's Eugenics Board also decided who was \"fit\" (1928 to 1972).",
+      "phases": true,
+      "push": "If parents decide, what stops the line from moving? If the government decides, is that just eugenics again?"
     },
     {
       "type": "question",

@@ -23,6 +23,28 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const b64 = s => { const u = new TextEncoder().encode(s); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); };
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0)));
 
+// Three-way merge: keep every change from both sides. Where both changed the same thing, yours wins.
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function merge(base, mine, theirs) {
+  if (same(mine, base)) return clone(theirs);
+  if (same(theirs, base) || same(mine, theirs)) return clone(mine);
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v);
+  if (obj(mine) && obj(theirs)) {
+    const b = obj(base) ? base : {}, out = {};
+    for (const k of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+      const inM = k in mine, inT = k in theirs, inB = k in b;
+      if (inM && inT) out[k] = merge(b[k], mine[k], theirs[k]);
+      else if (inM) { if (!(inB && same(b[k], mine[k]))) out[k] = clone(mine[k]); }      // they deleted it: keep only if you changed it
+      else if (inT) { if (!(inB && same(b[k], theirs[k]))) out[k] = clone(theirs[k]); }  // you deleted it: keep only if they changed it
+    }
+    return out;
+  }
+  if (Array.isArray(mine) && Array.isArray(theirs) && Array.isArray(base) && mine.length === theirs.length && mine.length === base.length && mine.every(x => x && typeof x === 'object'))
+    return mine.map((m, i) => merge(base[i], m, theirs[i]));
+  if (Array.isArray(mine) && Array.isArray(theirs) && Array.isArray(base) && mine.length === theirs.length && mine.length === base.length)
+    return mine.map((m, i) => merge(base[i], m, theirs[i]));
+  return clone(mine);
+}
 let doc = null;            // what you're editing
 let pubText = '';          // the published content.json, as text
 let sel = 0;
@@ -258,9 +280,10 @@ async function publish() {
     if (r.ok) { const j = await r.json(); sha = j.sha; remote = unb64(j.content); }
     else if (r.status !== 404) throw new Error(`GitHub said ${r.status} when reading the slides.`);
     if (remote && norm(remote) !== norm(pubText)) {
-      const c = await ask('Someone else published changes', 'The live slides changed since you opened the editor (maybe a teammate published). Publishing now replaces their version with yours.', [{ label: 'Cancel', value: 'no' }, { label: 'Load their version (lose mine)', value: 'theirs' }, { label: 'Publish mine anyway', value: 'mine', cls: 'primary' }]);
+      const c = await ask('The live slides changed', 'Someone published other changes since you opened the editor. "Combine" keeps their changes and yours (yours win where you both changed the same thing).', [{ label: 'Cancel', value: 'no' }, { label: 'Load theirs (lose mine)', value: 'theirs' }, { label: 'Replace with mine', value: 'mine' }, { label: 'Combine both', value: 'merge', cls: 'primary' }]);
+      if (c === 'merge') { const m = merge(JSON.parse(pubText), doc, JSON.parse(remote)); pubText = remote; store.set(BASE_KEY, norm(remote)); doc = m; Object.assign(out, cleaned()); out.slides = cleaned().slides; renderList(); renderForm(); }
       if (c === 'theirs') { pubText = remote; doc = JSON.parse(remote); undo.length = redo.length = 0; store.set(BASE_KEY, norm(remote)); saveDraft(); select(Math.min(sel, doc.slides.length - 1)); refreshState(); return; }
-      if (c !== 'mine') return;
+      else if (c !== 'mine') return;
     }
     out.updated = new Date().toISOString();
     try { out.site = Math.max(out.site | 0, JSON.parse(remote || pubText).site | 0); } catch (e) {}
@@ -315,8 +338,12 @@ async function start() {
   const m = /^#s(\d+)$/.exec(location.hash); if (m) sel = Math.max(0, Math.min(doc.slides.length - 1, +m[1] - 1));
   if (draft && Array.isArray(draft.slides) && JSON.stringify(draft) !== norm(pubText)) {
     const when = store.get(SAVED_KEY), changedSince = store.get(BASE_KEY) && store.get(BASE_KEY) !== norm(pubText);
+    if (changedSince) {   // the live slides changed after this draft was started: fold those changes in, keep yours
+      try { draft = merge(JSON.parse(store.get(BASE_KEY)), draft, JSON.parse(pubText)); store.set(BASE_KEY, norm(pubText)); } catch (e) {}
+    }
+    if (JSON.stringify(draft) === norm(pubText)) { doc = JSON.parse(pubText); store.set(DRAFT_KEY, JSON.stringify(doc)); renderList(); renderForm(); refreshState(); preview(false); fitFrame(); return; }
     const B = $('#banner');
-    B.innerHTML = `<span>You have unpublished changes saved in this browser${when ? ` (${new Date(when).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' })})` : ''}.${changedSince ? ' <b>The live slides have changed since then.</b>' : ''}</span><span class="sp"></span><button class="btn sm primary" id="keep">Keep my changes</button><button class="btn sm" id="drop">Start from the live version</button>`;
+    B.innerHTML = `<span>${changedSince ? 'Your unpublished changes were combined with the newest live version. ' : ''}You have unpublished changes saved in this browser${when ? ` (${new Date(when).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' })})` : ''}.</span><span class="sp"></span><button class="btn sm primary" id="keep">Keep my changes</button><button class="btn sm" id="drop">Start from the live version</button>`;
     B.classList.add('on');
     doc = draft;
     $('#keep').onclick = () => { B.classList.remove('on'); };

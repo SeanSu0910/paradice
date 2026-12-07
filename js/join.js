@@ -30,7 +30,7 @@ function start() {
   }, { poll: 2000 });
 }
 
-const SITE = 3;
+const SITE = 4;
 let healed = false;
 function render(st) {
   if ((st.site | 0) > SITE && !healed) {   // this phone has old copies of the page: refresh them once
@@ -67,13 +67,25 @@ function render(st) {
       relay.set(`rooms/${code}/votes/${K}/${r}/${pid}`, v).then(() => { $('#ok').textContent = 'Vote saved ✓'; $('#lock').textContent = 'Update my vote'; }).catch(() => status('Didn\'t send. Try again.', true));
     };
   } else if (st.mode === 'pick') {
-    const K = 'p' + st.i, cur = M[K], opts = st.opts || [];
-    app.innerHTML = `<div class="card">${st.d != null ? `<p class="muted" style="font-weight:700">Question ${st.d + 1}${st.n ? ` of ${st.n}` : ''}</p>` : ''}<p class="q">${esc(st.q)}</p><p class="muted">Pick one. Tap another to change.</p><div class="opts">${opts.map((o, k) => `<button class="opt${cur === k ? ' on' : ''}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="ok" id="ok">${cur != null ? 'Saved ✓' : ''}</p></div>`;
+    const K = 'p' + st.i, opts = st.opts || [];
+    const r = st.phase === 'revote' || st.phase === 'result' ? 'r2' : 'r1';
+    const my = st.phase ? (M[K] && typeof M[K] === 'object' ? M[K] : {}) : null;
+    const cur = st.phase ? (my[r] ?? (r === 'r2' ? my.r1 : undefined)) : M[K];
+    if (st.phase === 'result') {
+      const name = v => v == null ? null : opts[v];
+      app.innerHTML = `<div class="card wait"><div class="orb"></div><p class="q">Look up at the screen</p><p class="muted">${name(my.r1) ? `You picked "${esc(name(my.r1))}"${name(my.r2) != null && my.r2 !== my.r1 ? `, then switched to "${esc(name(my.r2))}"` : ''}.` : ''}</p></div>`;
+      return;
+    }
+    const head = st.phase === 'revote' ? 'Changed your mind? Pick again.' : st.phase === 'talk' ? 'Talk it out. You can still change your answer.' : (st.d != null ? `Question ${st.d + 1}${st.n ? ` of ${st.n}` : ''}` : '');
+    const saved = st.phase ? my[r] != null : cur != null;
+    app.innerHTML = `<div class="card">${head ? `<p class="muted" style="font-weight:700">${head}</p>` : ''}<p class="q">${esc(st.q)}</p><p class="muted">Pick one. Tap another to change.</p><div class="opts">${opts.map((o, k) => `<button class="opt${cur === k ? ' on' : ''}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="ok" id="ok">${saved ? 'Saved ✓' : ''}</p></div>`;
     app.onclick = e => {
       const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k;
       app.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b));
-      const m = mine.get(); m[K] = k; mine.set(m);
-      relay.set(`rooms/${code}/votes/${K}/r1/${pid}`, k).then(() => $('#ok').textContent = 'Saved ✓').catch(() => status('Didn\'t send. Try again.', true));
+      const m = mine.get();
+      if (st.phase) { m[K] = m[K] && typeof m[K] === 'object' ? m[K] : {}; m[K][r] = k; } else m[K] = k;
+      mine.set(m);
+      relay.set(`rooms/${code}/votes/${K}/${r}/${pid}`, k).then(() => $('#ok').textContent = 'Saved ✓').catch(() => status('Didn\'t send. Try again.', true));
     };
   } else if (st.mode === 'end') {
     app.innerHTML = `<div class="card wait"><div class="orb"></div><p class="q">Thanks for discussing</p><p class="muted">You can close this page.</p></div>`;

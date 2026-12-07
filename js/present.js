@@ -8,7 +8,7 @@ const ls = { get(k, d) { try { const v = localStorage.getItem('paradice.' + k); 
 const money = n => '$' + Number(n).toLocaleString('en-CA');
 const PHASES = [['vote', 'Vote'], ['talk', 'Talk'], ['revote', 'Re-vote'], ['result', 'Result']];
 const BINS = 10;
-const SITE = 3;   // bump when the site's code changes; content.json carries the same number
+const SITE = 4;   // bump when the site's code changes; content.json carries the same number
 
 /* ---------- content ---------- */
 let SLIDES = [], ACTS = [];
@@ -34,6 +34,9 @@ catch (e) {
   document.body.innerHTML = `<div style="padding:60px;font:18px/1.5 Manrope,sans-serif;max-width:640px"><h1 style="font-family:Outfit,sans-serif">The slides didn't load</h1><p>Check the internet connection and refresh. If you just published from the editor, a mistake in content.json can cause this: open the editor and publish again.</p><p style="color:#8a9692">${esc(e.message)}</p></div>`;
   throw e;
 }
+// Slider questions always run Vote → Talk → Re-vote → Result; a pick-one slide does too when its "phases" box is ticked.
+const hasPhases = s => s && (s.type === 'question' || (s.type === 'pick' && !!s.phases));
+const phKey = i => SLIDES[i].type === 'question' ? qnum[i] : 'p' + pnum[i];
 const QCOUNT = () => SLIDES.filter(s => s.type === 'question' || s.type === 'pick').length;
 
 const stage = createStage($('#stage'));
@@ -138,7 +141,7 @@ function stateFor(i) {
   if (s.type === 'join') return { mode: 'join' };
   if (s.type === 'line') return { mode: 'line', title: s.title || 'Where is your line?', opts: (s.options || []).filter(Boolean) };
   if (s.type === 'question') { const n = qnum[i]; return { mode: 'dq', i: n, d: dnum[i], n: QCOUNT(), q: s.title || '', a: s.a || '', b: s.b || '', phase: PHASES[phase[n] | 0][0] }; }
-  if (s.type === 'pick') return { mode: 'pick', i: pnum[i], d: dnum[i], n: QCOUNT(), q: s.title || '', opts: (s.options || []).filter(Boolean) };
+  if (s.type === 'pick') return { mode: 'pick', i: pnum[i], d: dnum[i], n: QCOUNT(), q: s.title || '', opts: (s.options || []).filter(Boolean), ...(s.phases ? { phase: PHASES[phase[phKey(i)] | 0][0] } : {}) };
   if (s.type === 'sources') return { mode: 'end' };
   return { mode: 'wait' };
 }
@@ -171,13 +174,14 @@ function hub(s) {
     $('#phases').onclick = e => { const b = e.target.closest('[data-p]'); if (b) setPhase(+b.dataset.p); };
   } else if (s.type === 'pick') {
     const opts = (s.options || []).filter(Boolean);
-    H.innerHTML = `<div class="qhead"><span class="qnum">Question ${dnum[idx] + 1} of ${QCOUNT()}</span></div><h2 class="dq">${fmt(s.title)}</h2><div class="panel rows picks" id="picks">${opts.map((o, k) => `<div class="prow" data-k="${k}"><span>${esc(o)}</span><div class="track"><i style="width:0"></i></div><span class="pct">–</span></div>`).join('')}</div><div class="legend"><span id="pcount"></span><span class="status" id="status"></span></div>`;
+    H.innerHTML = `<div class="qhead"><span class="qnum">Question ${dnum[idx] + 1} of ${QCOUNT()}</span>${s.phases ? `<div class="phases" id="phases">${PHASES.map(([k, l], j) => `<button data-p="${j}">${l}</button>`).join('')}</div>` : ''}</div><h2 class="dq">${fmt(s.title)}</h2><div class="panel rows picks" id="picks">${opts.map((o, k) => `<div class="prow" data-k="${k}"><span>${esc(o)}</span><div class="track"><i style="width:0"></i><b class="was"></b></div><span class="pct">–</span></div>`).join('')}</div><div class="legend"><span id="pcount"></span><span class="status" id="status"></span></div>${s.phases && s.push ? `<p class="push" id="push"><b>Push further:</b> ${fmt(s.push)}</p>` : ''}`;
+    if (s.phases) $('#phases').onclick = e => { const b = e.target.closest('[data-p]'); if (b) setPhase(+b.dataset.p); };
   } else if (s.type === 'sources') {
     H.innerHTML = `<h2>${fmt(s.title || 'Sources')}</h2><div class="panel src">${(s.items || []).filter(x => x && x[0]).map(([a, u]) => /^https?:\/\//.test(u || '') ? `<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a></div>` : `<div>${esc(a)}</div>`).join('')}</div>`;
   }
   update();
 }
-function setPhase(j) { const s = SLIDES[idx]; if (s.type !== 'question') return; const n = qnum[idx]; phase[n] = Math.max(0, Math.min(3, j)); ss.set('phase', phase); publish(); update(); }
+function setPhase(j) { const s = SLIDES[idx]; if (!hasPhases(s)) return; phase[phKey(idx)] = Math.max(0, Math.min(3, j)); ss.set('phase', phase); publish(); update(); }
 
 const nums = o => Object.values(o || {}).map(Number).filter(v => !isNaN(v)).map(v => Math.max(0, Math.min(100, v)));
 const binsOf = vals => { const c = Array(BINS).fill(0); vals.forEach(v => c[Math.min(BINS - 1, Math.floor(v / (100 / BINS)))]++); return c; };
@@ -236,21 +240,37 @@ function update() {
     const push = $('#push'); if (push) push.classList.toggle('big', ph === 1);
   }
   if (s.type === 'pick') {
-    const vals = Object.values(((D.votes || {})['p' + pnum[idx]] || {}).r1 || {}).map(Number).filter(v => Number.isInteger(v));
+    const ph = s.phases ? phase[phKey(idx)] | 0 : 0, round2 = ph >= 2;
+    document.querySelectorAll('#phases button').forEach((b, j) => b.classList.toggle('on', j === ph));
+    const V = (D.votes || {})['p' + pnum[idx]] || {};
+    const ints = o => Object.values(o || {}).map(Number).filter(v => Number.isInteger(v));
+    const v1 = ints(V.r1), v2 = ints(V.r2), vals = round2 ? v2 : v1;
     const rows = [...document.querySelectorAll('.prow')];
-    const counts = rows.map((_, k) => vals.filter(v => v === k).length), top = Math.max(0, ...counts);
-    $('#pcount').textContent = `${vals.length} answered`;
+    const cnt = a => rows.map((_, k) => a.filter(v => v === k).length);
+    const counts = cnt(vals), before = cnt(v1), top = Math.max(0, ...counts);
     rows.forEach((row, k) => {
-      const p = vals.length ? Math.round(counts[k] / vals.length * 100) : null;
-      row.querySelector('i').style.width = (p ?? 0) + '%'; row.querySelector('.pct').textContent = p == null ? '–' : `${counts[k]} · ${p}%`;
+      const p = vals.length ? Math.round(counts[k] / vals.length * 100) : null, p1 = v1.length ? Math.round(before[k] / v1.length * 100) : 0;
+      row.querySelector('i').style.width = (p ?? 0) + '%';
+      const was = row.querySelector('.was'); was.style.width = round2 ? p1 + '%' : '0'; was.style.opacity = round2 && before[k] ? 1 : 0;
+      const d = counts[k] - before[k];
+      row.querySelector('.pct').textContent = p == null ? '–' : `${counts[k]} · ${p}%` + (ph === 3 && v2.length && d ? (d > 0 ? ` (+${d})` : ` (${d})`) : '');
       row.classList.toggle('win', top > 0 && counts[k] === top);
     });
+    let txt = `${v1.length} answered` + (round2 ? ` · ${v2.length} re-voted` : '');
+    if (s.phases) {
+      if (ph === 0) txt += ' · Tap an answer on your phone. You can still change it.';
+      else if (ph === 1) txt += ' · Talk it out: who should decide, and why?';
+      else if (ph === 2) txt += ' · Changed your mind? Pick again. Outlines show the first vote.';
+      else { const r1 = V.r1 || {}, r2 = V.r2 || {}; let moved = 0, same = 0; for (const [p, v] of Object.entries(r2)) { if (!(p in r1)) continue; if (+v === +r1[p]) same++; else moved++; } txt += ` · ${moved} changed their answer · ${same} stayed`; }
+    }
+    $('#pcount').textContent = txt;
+    const push = $('#push'); if (push) push.classList.toggle('big', ph === 1);
   }
 }
 
 /* ---------- controls ---------- */
-function next() { const s = SLIDES[idx]; if (s.type === 'question' && (phase[qnum[idx]] | 0) < 3) setPhase((phase[qnum[idx]] | 0) + 1); else go(idx + 1); }
-function prev() { const s = SLIDES[idx]; if (s.type === 'question' && (phase[qnum[idx]] | 0) > 0) setPhase((phase[qnum[idx]] | 0) - 1); else go(idx - 1); }
+function next() { const s = SLIDES[idx]; if (hasPhases(s) && (phase[phKey(idx)] | 0) < 3) setPhase((phase[phKey(idx)] | 0) + 1); else go(idx + 1); }
+function prev() { const s = SLIDES[idx]; if (hasPhases(s) && (phase[phKey(idx)] | 0) > 0) setPhase((phase[phKey(idx)] | 0) - 1); else go(idx - 1); }
 $('#bNext').onclick = next; $('#bPrev').onclick = prev;
 $('#bNotes').onclick = () => { notesOn = !notesOn; $('#notes').hidden = !notesOn; $('#bNotes').classList.toggle('on', notesOn); $('#bNotes').setAttribute('aria-pressed', notesOn); };
 $('#bFull').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };

@@ -137,6 +137,8 @@ body.discuss .words,body.discuss .receipt{display:none!important}
 .prow .track{background:rgba(20,32,29,.07)}
 .prow .track i{background:var(--faint)}
 .prow.win .track i{background:var(--citrus)}
+.prow .track{position:relative}
+.prow .track .was{position:absolute;left:0;top:-3px;bottom:-3px;border:2.5px dashed var(--faint);border-radius:999px;opacity:0;transition:width .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
 .prow.win span:first-child{font-weight:800}
 .src{display:grid;gap:8px;font-size:16px;columns:2}
 .src a{color:var(--green)}

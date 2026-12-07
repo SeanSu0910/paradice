@@ -163,6 +163,8 @@ function renderForm() {
   } else if (T === 'pick') {
     h += fld('title', 'The question', { area: true, rows: 2 });
     h += fld('options', 'Answers, one per line', { kind: 'lines', rows: 6, help: 'Phones tap one answer. The screen shows how many picked each.' });
+    h += `<div class="f"><label><input type="checkbox" id="fPhases"${s.phases ? ' checked' : ''} style="width:auto;margin-right:8px">Run it as Vote → Talk → Re-vote → Result</label><small>Like the slider questions: vote, talk it out, vote again, then see who changed their mind.</small></div>`;
+    if (s.phases) h += fld('push', 'Push further (shown under the answers, bigger during Talk)', { area: true, rows: 2, help: HELP_FMT });
   } else if (T === 'join') {
     h += fld('title', 'Title', { ph: 'Grab your phone' });
   } else if (T === 'sources') {
@@ -191,6 +193,7 @@ function renderForm() {
     if (LIVE_TYPES.has(t) && !x.stage) x.stage = 'pod';
     x.act = LIVE_TYPES.has(t) && !x.act ? 'Discussion' : x.act;
   }, '', true);
+  const fp = $('#fPhases'); if (fp) fp.onchange = e => commit(() => { const x = doc.slides[sel]; if (e.target.checked) x.phases = true; else delete x.phases; }, '', true);
   $('#fStage').onchange = e => commit(() => { doc.slides[sel].stage = e.target.value; }, '');
   const rb = $('#rcAdd'); if (rb) rb.onclick = () => commit(() => { const x = doc.slides[sel]; x.rc = Array.isArray(x.rc) && Array.isArray(x.rc[0]) ? x.rc : x.rc ? [x.rc] : []; x.rc.push(['', 1000]); }, '', true);
 }
